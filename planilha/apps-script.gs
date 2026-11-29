@@ -22,6 +22,7 @@ const NOMES = {
 };
 
 function mensagem(d, nome) {
+  d = d || {};
   const n = (nome || '').split(' ')[0] || 'tudo bem';
   const base = `Oi, ${n}! Aqui é o Yago, da ArtCode. Recebi suas respostas no nosso site. `;
   switch (d.desafio) {
