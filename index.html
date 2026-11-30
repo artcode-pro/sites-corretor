@@ -380,6 +380,13 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 .mb .strip img { width: 150px; height: 190px; object-fit: cover; border-radius: 18px; }
 .mb .ft { text-align: center; font-size: 12px; color: var(--mut); margin-top: 18px; }
 </style>
+<!-- Meta Pixel: ArtCode - Site -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1918133222685136');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1918133222685136&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 
@@ -747,6 +754,7 @@ form.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
   const step = o.closest(".q-step");
   step.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", String(x === o)));
   answers[step.dataset.q] = o.dataset.v;
+  if (step.dataset.q === "seguidores" && window.fbq && !window._qStart) { window._qStart = 1; fbq("trackCustom", "QuizIniciado"); }
   setTimeout(() => show(cur + 1), 260);
 }));
 back.addEventListener("click", () => show(Math.max(0, cur - 1)));
@@ -774,6 +782,7 @@ form.addEventListener("submit", async e => {
     } else {
       console.warn("CONFIG.formEndpoint vazio: o lead não foi enviado.", lead);
     }
+    if (window.fbq) fbq("track", "Lead", { content_name: "Quiz ArtCode", content_category: answers.tipo || "" });
     show(steps.length - 1);
   } catch (x) {
     err.textContent = "Não conseguimos enviar agora. Tente de novo em alguns segundos.";
