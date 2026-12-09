@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Proposta Clínica Kairós</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap">
+<style>
+/* Layout: palco preto à esquerda (site, link na bio, Google, gráfico) + apresentação em papel branco à direita.
+   Moldura da proposta = identidade do proponente (preto, verde e dourado da clínica, branco).
+   Tudo dentro do palco = identidade da clínica (verde profundo e dourado). */
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --red: #1F5240;
+  --gold: #C9A75E;
+  --gold-lt: #E6CF95;
+  --deep: #0C2219;
+  --red-deep: #143628;
+  --stage-line: #262626;
+  --on-black-muted: #9A9A9A;
+  --paper-muted: #5C5C5C;
+  --paper-line: #E5E5E5;
+  --paper-soft: #F5F5F5;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-brand: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--black); color: var(--white); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* ---------- topo ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; min-height: 64px; }
+.top-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.top-title strong { font-family: var(--f-display); font-size: 20px; font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; }
+.top-title span { font-size: 13px; color: var(--on-black-muted); }
+.top-by { font-size: 13px; color: var(--on-black-muted); text-align: right; display: flex; align-items: center; gap: 8px; }
+.top-by::before { content: ""; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(370px, 1fr); gap: 18px; height: calc(100dvh - 64px); padding-block: 0 18px; }
+.stage { position: relative; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--stage-line); border-radius: 22px; padding: 30px; overflow: hidden;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(201, 167, 94, .16), transparent 55%), var(--black); }
+.stage-view { width: 100%; display: flex; justify-content: center; align-items: center; animation: rise .4s cubic-bezier(.2, .7, .2, 1) both; }
+.stage-view[hidden] { display: none; }
+@keyframes rise { from { opacity: .3; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+.hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-size: 12px; color: var(--on-black-muted); border: 1px solid var(--stage-line); background: var(--black); padding: 4px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
+.hint .touch { display: none; }
+.replay { position: absolute; top: 14px; right: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--white); background: var(--black); border: 1px solid var(--stage-line); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: border-color .2s, color .2s; }
+.replay:hover { border-color: var(--red); color: var(--white); }
+.replay svg { transition: transform .5s; }
+.replay:hover svg { transform: rotate(-200deg); }
+@media (hover: none) { .hint .mouse { display: none; } .hint .touch { display: inline; } }
+
+/* ---------- molduras ---------- */
+.site-wrap { position: relative; width: min(100%, calc((100dvh - 240px) * 1.6)); }
+.browser { background: #1A1A1A; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(201, 167, 94, .35), 0 0 0 1px #2A2A2A; }
+.browser-bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #3A3A3A; display: block; }
+.url { flex: 1; min-width: 0; font-size: 12px; color: #BDBDBD; background: #0E0E0E; border-radius: 999px; padding: 3px 12px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone { background: #161616; border-radius: 44px; padding: 10px; box-shadow: 0 40px 80px -30px rgba(201, 167, 94, .35), 0 0 0 1px #2E2E2E; }
+.phone .vp { border-radius: 34px; aspect-ratio: 390 / 800; }
+.phone-lg { width: min(310px, 74vw); }
+.phone-mini { position: absolute; right: -40px; bottom: -44px; width: 132px; border-radius: 26px; padding: 6px; }
+.phone-mini .vp { border-radius: 20px; }
+@media (max-width: 1199px) { .phone-mini { display: none; } }
+
+.vp { position: relative; overflow: hidden; cursor: pointer; background: #fff; }
+.browser .vp { aspect-ratio: 16 / 10; }
+.vp .sizer { position: relative; }
+.vp .inner { position: absolute; top: 0; left: 0; transform-origin: 0 0; transform: translateY(0) scale(var(--s, 1)); transition: transform 1s cubic-bezier(.3, .7, .3, 1); will-change: transform; }
+@media (hover: hover) {
+  .vp:hover .inner { transform: translateY(calc(-1 * var(--d, 0px))) scale(var(--s, 1)); transition: transform var(--dur, 18s) cubic-bezier(.3, .02, .7, .98); }
+}
+.vp.is-scrolling .inner { transform: translateY(calc(-1 * var(--d, 0px))) scale(var(--s, 1)); transition: transform var(--dur, 18s) cubic-bezier(.3, .02, .7, .98); }
+@media (prefers-reduced-motion: reduce) {
+  .vp { overflow-y: auto; }
+  .vp .inner, .vp:hover .inner, .vp.is-scrolling .inner { transform: scale(var(--s, 1)); transition: none; }
+  .stage-view, .slide { animation: none !important; }
+}
+
+/* ---------- apresentação (papel branco) ---------- */
+.deck { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--white); color: var(--black); border-radius: 22px; color-scheme: light; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px; border-bottom: 1px solid var(--paper-line); }
+.chip { white-space: nowrap; border: 1px solid var(--paper-line); background: transparent; color: var(--paper-muted); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+.chip:hover { color: var(--black); border-color: var(--black); }
+.chip[aria-current="step"] { background: var(--black); border-color: var(--black); color: var(--white); }
+.slides { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 28px 32px; }
+.slide { display: flex; flex-direction: column; gap: 16px; animation: slidein .35s cubic-bezier(.2, .7, .2, 1) both; }
+.slide[hidden] { display: none; }
+@keyframes slidein { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.kicker { font-size: 13px; color: var(--red); font-weight: 600; }
+.slide h1, .slide h2 { font-family: var(--f-display); font-weight: 800; font-stretch: 125%; letter-spacing: -.025em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.slide h1 { font-size: clamp(26px, 2.5vw, 34px); }
+.slide h2 { font-size: clamp(24px, 2.2vw, 30px); }
+.slide p { margin: 0; color: var(--paper-muted); max-width: 62ch; }
+.slide p strong { color: var(--black); }
+.deck-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--paper-line); background: var(--white); border-radius: 0 0 22px 22px; }
+.counter { font-size: 13px; color: var(--paper-muted); font-variant-numeric: tabular-nums; }
+.btn { border: 1px solid var(--paper-line); background: transparent; color: var(--black); border-radius: 999px; padding: 9px 18px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.btn:hover:not(:disabled) { border-color: var(--black); }
+.btn:disabled { opacity: .3; cursor: default; }
+.btn-red { background: var(--red); border-color: var(--red); color: var(--white); }
+.btn-red:hover:not(:disabled) { background: var(--red-deep); border-color: var(--red-deep); }
+
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; padding: 16px 0; border-top: 2px solid var(--black); border-bottom: 1px solid var(--paper-line); }
+.stat b { font-family: var(--f-display); font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; font-size: 42px; line-height: 1; color: var(--red); font-variant-numeric: lining-nums; grid-row: span 2; }
+.stat span { font-size: 14px; color: var(--black); font-weight: 600; }
+.stat small { font-size: 12.5px; color: var(--paper-muted); }
+
+.pieces { display: grid; gap: 0; border-top: 1px solid var(--paper-line); }
+.piece { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; text-align: left; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--paper-line); background: transparent; cursor: pointer; color: var(--black); }
+.piece b { font-family: var(--f-display); font-size: 18px; font-weight: 800; font-stretch: 125%; letter-spacing: -.015em; }
+.piece span { grid-column: 1; font-size: 13.5px; color: var(--paper-muted); }
+.piece em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--paper-line); transition: background .2s, color .2s, border-color .2s; }
+.piece:hover em { background: var(--red); border-color: var(--red); color: var(--white); }
+
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ticks li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; color: var(--black); }
+.ticks li::before { content: ""; width: 8px; height: 8px; margin-top: 8px; background: var(--red); }
+.ticks small { display: block; color: var(--paper-muted); font-size: 13px; }
+.note { font-size: 13px; color: var(--paper-muted); border-left: 3px solid var(--red); padding: 4px 0 4px 12px; }
+
+/* calculadora */
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 12.5px; color: var(--paper-muted); }
+.field .box { display: flex; align-items: center; border: 1px solid var(--paper-line); border-radius: 10px; background: var(--paper-soft); padding: 0 10px; }
+.field .box:focus-within { border-color: var(--black); }
+.field input[type="number"] { width: 100%; min-width: 0; border: 0; background: transparent; padding: 9px 0; font-variant-numeric: tabular-nums; outline: none; color: var(--black); }
+.field .unit { font-size: 13px; color: var(--paper-muted); }
+.field-wide { grid-column: 1 / -1; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--black); }
+.check input { accent-color: var(--red); width: 16px; height: 16px; }
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--black); }
+.results div { padding: 12px 10px 4px 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.results span { font-size: 12px; color: var(--paper-muted); line-height: 1.3; }
+.results b { font-family: var(--f-display); font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; font-size: 22px; font-variant-numeric: lining-nums tabular-nums; color: var(--black); }
+.results .hl b { color: var(--red); }
+
+.compare { width: 100%; border-collapse: collapse; font-size: 14px; }
+.compare th, .compare td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--paper-line); vertical-align: top; }
+.compare thead th { font-size: 12.5px; color: var(--paper-muted); font-weight: 500; border-bottom: 2px solid var(--black); }
+.compare td:first-child { color: var(--paper-muted); width: 30%; }
+.compare td:nth-child(2) { color: var(--paper-muted); }
+.compare td:last-child { color: var(--black); font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+
+.plans { display: grid; gap: 14px; }
+.plan { border: 1px solid var(--paper-line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.plan-main { background: var(--black); color: var(--white); border-color: var(--black); }
+.plan-main .ticks li { color: var(--white); }
+.plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.plan-head h3 { margin: 0; font-family: var(--f-display); font-size: 18px; font-weight: 800; font-stretch: 125%; letter-spacing: -.015em; }
+.price { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: lining-nums tabular-nums; }
+.price b { font-family: var(--f-display); font-size: 30px; font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; }
+.price s { color: var(--paper-muted); font-size: 15px; }
+.price small { color: var(--on-black-muted); font-size: 12px; }
+.tag { align-self: flex-start; font-size: 12px; font-weight: 600; background: #EAF1EC; color: var(--red-deep); padding: 4px 9px; border-radius: 6px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 2px 0; border-top: 2px solid var(--black); font-variant-numeric: tabular-nums; color: var(--black); }
+.total b { font-family: var(--f-display); font-size: 24px; font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--paper-line); color: var(--black); }
+.steps li::before { content: counter(s); font-family: var(--f-display); font-size: 24px; line-height: 1; color: var(--red); font-weight: 900; font-stretch: 125%; }
+.steps b { display: block; }
+.steps small { color: var(--paper-muted); font-size: 13px; }
+.contact { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 18px; border-radius: 14px; background: var(--black); color: var(--white); }
+.contact small { color: var(--on-black-muted); }
+.contact b { font-variant-numeric: tabular-nums; font-size: 18px; user-select: all; }
+
+/* ---------- Google (palco) ---------- */
+.gview { width: min(100%, 780px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.gcard { background: #fff; color: #1F1F1F; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(201, 167, 94, .35); }
+.gsearch { display: flex; align-items: center; gap: 10px; margin: 14px; padding: 10px 14px; border-radius: 999px; border: 1px solid #DADCE0; font-size: 14px; }
+.gphotos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3px; height: 140px; }
+.gphotos img { width: 100%; height: 100%; object-fit: cover; }
+.gbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+.gbody h4 { margin: 0; font-size: 19px; font-weight: 600; font-family: var(--f-body); }
+.gbody .meta { font-size: 13px; color: #5F6368; }
+.gbody .open { font-size: 13px; color: #188038; }
+.gbtns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.gbtns span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #1F5240; font-weight: 600; }
+.gbtns i { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #DADCE0; display: grid; place-items: center; font-style: normal; }
+.gbtns .on i { background: #1F5240; border-color: #1F5240; color: #fff; }
+.gnotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--stage-line); }
+.gnotes li { padding: 12px 0; border-bottom: 1px solid var(--stage-line); display: flex; flex-direction: column; gap: 2px; }
+.gnotes b { font-size: 15px; }
+.gnotes span { color: var(--on-black-muted); font-size: 13px; }
+
+/* ---------- gráfico (palco) ---------- */
+.chart-card { width: min(100%, 860px); display: flex; flex-direction: column; gap: 10px; }
+.chart-card h3 { margin: 0; font-family: var(--f-display); font-size: 24px; font-weight: 800; font-stretch: 125%; letter-spacing: -.025em; line-height: 1.1; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--on-black-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 3px; display: inline-block; }
+#chart { width: 100%; }
+#chart svg { display: block; width: 100%; height: auto; }
+.chart-foot { font-size: 13px; color: var(--on-black-muted); max-width: 70ch; }
+
+@media (max-width: 999px) {
+  html, body { height: auto; }
+  .layout { display: flex; flex-direction: column; height: auto; gap: 14px; }
+  .stage { padding: 64px 14px 46px; }
+  .site-wrap { width: 100%; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .slides { overflow: visible; padding: 24px 18px 26px; }
+  .deck-foot { position: sticky; bottom: env(safe-area-inset-bottom, 0px); }
+  .gview { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .top-title span, .top-by { display: none; }
+  .calc { grid-template-columns: 1fr; }
+  .results { grid-template-columns: 1fr; }
+  .results div { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--paper-line); }
+  .stat b { font-size: 34px; }
+}
+
+
+/* ---------- abertura da proposta ---------- */
+.boot { position: fixed; inset: 0; z-index: 100; background: var(--black); display: none; place-items: center; padding: 24px; }
+.booting .boot { display: grid; animation: introOut .8s cubic-bezier(.76, 0, .24, 1) 1.6s forwards; }
+.boot-inner { display: flex; flex-direction: column; gap: 16px; width: min(100%, 760px); }
+.boot small { color: var(--on-black-muted); font-size: 15px; animation: fadeUp .5s ease .1s both; }
+.boot-name { overflow: hidden; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; font-size: clamp(40px, 8vw, 104px); letter-spacing: -.045em; line-height: 1; color: var(--white); padding-bottom: .05em; }
+.boot-name span { display: block; animation: kUp .85s cubic-bezier(.2, .8, .2, 1) .25s both; }
+.boot-line { height: 5px; background: var(--gold); transform-origin: left; animation: grow .9s cubic-bezier(.6, 0, .2, 1) .55s both; }
+.boot-by { color: var(--on-black-muted); font-size: 14px; animation: fadeUp .5s ease .9s both; }
+.booting .top { animation: fadeUp .6s ease 1.75s both; }
+.booting .stage { animation: inLeft 1s cubic-bezier(.2, .8, .2, 1) 1.8s both; }
+.booting .deck { animation: inRight 1s cubic-bezier(.2, .8, .2, 1) 1.9s both; }
+@keyframes inLeft { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes inRight { from { opacity: 0; transform: translateX(48px); } }
+
+/* ---------- movimento da apresentação ---------- */
+.slide { animation: none; }
+.slide.enter > * { animation: itemIn .65s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes itemIn { from { opacity: 0; transform: translateY(20px); } }
+.deck-progress { height: 3px; background: var(--paper-line); }
+.deck-progress i { display: block; height: 100%; width: 0; background: var(--red); transition: width .7s cubic-bezier(.2, .8, .2, 1); }
+.chips { border-bottom: 0 !important; }
+.chip { transition: background .3s, color .3s, border-color .3s, transform .3s; }
+.chip:hover { transform: translateY(-1px); }
+.btn { transition: background .25s, border-color .25s, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn-go { display: inline-flex; align-items: center; gap: 10px; padding: 5px 5px 5px 18px; position: relative; overflow: hidden; isolation: isolate; }
+.btn-go > * { position: relative; z-index: 2; }
+.btn-go .arr { width: 30px; height: 30px; border-radius: 50%; background: var(--white); color: var(--red); display: grid; place-items: center; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.btn-go:hover:not(:disabled) .arr { transform: rotate(-45deg); }
+.btn-back .arr { display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.btn-back:hover:not(:disabled) .arr { transform: translateX(-4px); }
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.6s ease-in-out infinite; }
+.btn-red:disabled.shine::after { animation: none; }
+.stat b { display: inline-block; }
+.slide.enter .stat b { animation: itemIn .65s cubic-bezier(.2, .8, .2, 1) both, glow 2.4s ease-in-out 1s 2; }
+@keyframes glow { 50% { text-shadow: 0 0 24px rgba(201, 167, 94, .35); } }
+.piece { position: relative; transition: padding .35s cubic-bezier(.2, .8, .2, 1); }
+.piece::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.piece:hover { padding-left: 12px; }
+.piece:hover::before { transform: scaleX(1); }
+.plan-main { position: relative; overflow: hidden; isolation: isolate; }
+.plan-main > * { position: relative; z-index: 2; }
+.plan-main::before { content: ""; position: absolute; width: 320px; height: 320px; right: -140px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 167, 94, .55), transparent 65%); animation: breathe 5s ease-in-out infinite; z-index: 1; }
+@keyframes breathe { 50% { transform: scale(1.25); opacity: .7; } }
+.ticks li::before { transition: transform .3s; }
+.ticks li:hover::before { transform: rotate(45deg) scale(1.2); }
+
+/* ---------- seletor celular / computador ---------- */
+.device { position: absolute; top: 14px; left: 14px; z-index: 5; display: inline-flex; border: 1px solid var(--stage-line); border-radius: 999px; padding: 3px; background: var(--black); }
+.device button { border: 0; background: transparent; color: var(--on-black-muted); font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; transition: background .3s, color .3s; }
+.device button[aria-pressed="true"] { background: var(--white); color: var(--black); }
+.phone-site { width: min(330px, 76vw); }
+.stage-view[data-device="mobile"] .site-wrap { display: none; }
+.stage-view:not([data-device="mobile"]) .phone-site { display: none; }
+.m-bar { position: absolute; z-index: 6; left: 10px; right: 10px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #C9A75E; color: #0C2219; border-radius: 18px; padding: 8px 8px 8px 14px; box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .7); font-family: "Manrope", Arial, sans-serif; line-height: 1.25; overflow: hidden; isolation: isolate; animation: barIn .7s cubic-bezier(.2, .8, .2, 1) 2.7s both; pointer-events: none; }
+.m-bar > * { position: relative; z-index: 2; }
+.m-bar b { display: block; font-size: 13.5px; font-weight: 800; }
+.m-bar small { font-size: 11px; font-weight: 600; color: #3B3320; }
+.m-bar-btn { width: 38px; height: 38px; border-radius: 12px; background: #0C2219; color: #E6CF95; display: grid; place-items: center; flex: none; }
+.m-bar::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.2s ease-in-out 3.4s infinite; }
+@keyframes barIn { from { transform: translateY(150%); } }
+
+/* ---------- gráfico ---------- */
+.chart-card { width: min(100%, 880px); gap: 18px; }
+.vs { border: 1px solid var(--stage-line); border-radius: 22px; padding: 22px 24px; background: linear-gradient(160deg, rgba(201, 167, 94, .14), rgba(255, 255, 255, .02) 55%); display: grid; gap: 14px; }
+.vs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.vs-head h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-stretch: 125%; letter-spacing: -.025em; font-size: 24px; line-height: 1.1; }
+.vs-head p { margin: 6px 0 0; color: var(--on-black-muted); font-size: 13px; }
+.vs-mult { display: flex; align-items: baseline; gap: 8px; color: var(--gold); flex: none; }
+.vs-mult b { font-family: var(--f-display); font-weight: 900; font-stretch: 125%; font-size: 68px; line-height: .85; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.vs-mult span { font-weight: 700; font-size: 16px; color: var(--white); }
+.vs-row { display: grid; grid-template-columns: 160px minmax(0, 1fr) 112px; align-items: center; gap: 14px; font-size: 13.5px; color: var(--on-black-muted); }
+.vs-row b { text-align: right; color: var(--white); font-family: var(--f-display); font-weight: 800; font-stretch: 125%; font-size: 19px; font-variant-numeric: tabular-nums; }
+.vs-bar { height: 18px; border-radius: 999px; background: #141414; overflow: hidden; }
+.vs-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: #EDEDED; transition: width 1.3s cubic-bezier(.2, .8, .2, 1); position: relative; overflow: hidden; }
+.vs-row.hot { color: var(--white); font-weight: 600; }
+.vs-row.hot .vs-bar i { background: linear-gradient(90deg, #8F7231, var(--gold)); transition-delay: .25s; }
+.vs-row.hot .vs-bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-130%); animation: shine 2.8s ease-in-out 1.6s infinite; }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.chart-head h4 { margin: 0; font-size: 16px; font-weight: 700; }
+#chart svg { overflow: visible; }
+#chart.draw .area { animation: areaIn 1.9s cubic-bezier(.45, 0, .2, 1) .3s both; }
+@keyframes areaIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+#chart.draw .line, #chart.draw .inv { animation: drawLine 1.9s cubic-bezier(.45, 0, .2, 1) .3s both; }
+#chart.draw .inv { animation-duration: 1s; animation-delay: 0s; }
+@keyframes drawLine { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+#chart .pop { transform-box: fill-box; transform-origin: center; }
+#chart.draw .pop { animation: pop .55s cubic-bezier(.2, .9, .3, 1.5) 1.45s both; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } }
+#chart.draw .late { animation: fadeUp .6s ease 1.7s both; }
+#chart .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.9s ease-out 2s infinite; opacity: 0; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.4); opacity: 0; } }
+#chart .tip { opacity: 0; transition: opacity .15s; pointer-events: none; }
+#chart svg:hover .tip { opacity: 1; }
+@media (max-width: 640px) {
+  .vs { padding: 18px; }
+  .vs-head { flex-direction: column; align-items: flex-start; }
+  .vs-mult b { font-size: 52px; }
+  .vs-row { grid-template-columns: 1fr auto; gap: 6px 10px; }
+  .vs-row .vs-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booting .boot { display: none; }
+  .slide.enter > *, #chart.draw * { animation: none !important; }
+}
+
+
+@media (max-width: 520px) { .compare { font-size: 13px; table-layout: fixed; } .compare th, .compare td { padding: 9px 5px; overflow-wrap: anywhere; } .compare td:first-child { width: 26%; } }
+/* =====================================================================
+   SITE DA CLÍNICA KAIRÓS (maquete) — identidade da clínica, tema fixo
+   Verde profundo + dourado + marfim. Conceito: kairós = o momento certo
+   (relógio de sol). Áreas de foto/vídeo carregam arquivos de midia/ se existirem.
+   ===================================================================== */
+@keyframes kUp { from { transform: translateY(115%); } }
+@keyframes introOut { to { transform: translateY(-101%); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+@keyframes shine { 0%, 55% { transform: translateX(-130%); } 80%, 100% { transform: translateX(130%); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes ping { 75%, 100% { transform: scale(3); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes nudge { 50% { transform: translateX(6px); } }
+@keyframes kDraw { from { stroke-dashoffset: var(--len, 600); } to { stroke-dashoffset: 0; } }
+@keyframes kFloat { 50% { transform: translateY(-12px); } }
+@keyframes kFloat2 { 50% { transform: translateY(10px); } }
+@keyframes kTwinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes kSweep { 0%, 40% { transform: translateX(-120%) skewX(-18deg); } 75%, 100% { transform: translateX(220%) skewX(-18deg); } }
+@keyframes kZoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes kStar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.kz { --deep: #0C2219; --green: #143628; --emerald: #1F5240; --gold: #C9A75E; --gold-lt: #E6CF95; --gold-dk: #8F7231; --ivory: #F7F3EA; --sand: #EDE5D3; --ink: #0B1510; --muted: #55625A; --line: #DDD5C2;
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif; --f-site: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  container: site / inline-size; position: relative; background: var(--ivory); color: var(--ink); font-family: var(--f-site); font-size: 16px; line-height: 1.6; overflow: hidden; }
+.kz * { box-sizing: border-box; }
+.kz img, .kz video { display: block; max-width: none; }
+.kz svg { display: block; }
+.kz .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.kz em { font-style: italic; }
+
+/* ---- monograma: K dentro de um relógio de sol ---- */
+.k-mono { position: relative; display: grid; place-items: center; width: 150px; height: 150px; flex: none; }
+.k-mono svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.k-mono .ring { fill: none; stroke: var(--gold); stroke-width: 2; }
+.k-mono .ticks line { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+.k-mono .ticks line.big { stroke-width: 3.2; }
+.k-mono b { position: relative; font-family: var(--f-serif); font-weight: 400; font-style: italic; font-size: 78px; line-height: 1; color: var(--gold-lt); margin-top: -6px; }
+.k-mono .hand { stroke: var(--gold-lt); stroke-width: 2; stroke-linecap: round; transform-origin: 80px 80px; animation: spin 14s linear infinite; opacity: .55; }
+.k-mono.sm { width: 46px; height: 46px; }
+.k-mono.sm b { font-size: 25px; margin-top: -2px; }
+.k-mono.sm .ring { stroke-width: 5; }
+.k-mono.sm .ticks, .k-mono.sm .hand { display: none; }
+.k-mono.solid { background: var(--deep); border-radius: 50%; }
+
+/* ---- abertura ---- */
+.k-intro { position: absolute; left: 0; right: 0; top: 0; height: var(--vph, 800px); z-index: 30; background: radial-gradient(70% 60% at 50% 45%, #17402F, var(--deep)); display: none; place-items: center; }
+.play-intro .k-intro { display: grid; animation: introOut .85s cubic-bezier(.76, 0, .24, 1) 2.45s forwards; }
+.k-intro-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.play-intro .k-intro .ring { stroke-dasharray: 453; animation: kDraw 1.2s cubic-bezier(.6, 0, .2, 1) both; --len: 453; }
+.play-intro .k-intro .ticks line { animation: fadeUp .4s ease both; animation-delay: calc(.5s + var(--t, 0) * 45ms); }
+.play-intro .k-intro .k-mono b { animation: kUp .9s cubic-bezier(.2, .8, .2, 1) .7s both; }
+.k-mono b { display: block; }
+.k-intro .k-mono { overflow: visible; }
+.k-intro-word { overflow: hidden; font-family: var(--f-serif); font-weight: 300; font-size: 46px; letter-spacing: .34em; margin-right: -.34em; color: #fff; line-height: 1.1; }
+.k-intro-word span { display: block; }
+.play-intro .k-intro-word span { animation: kUp .8s cubic-bezier(.2, .8, .2, 1) 1.1s both; }
+.k-intro-line { height: 1px; width: 220px; background: var(--gold); transform-origin: center; }
+.play-intro .k-intro-line { animation: grow .8s cubic-bezier(.6, 0, .2, 1) 1.35s both; }
+.k-intro-tag { color: var(--gold-lt); font-size: 13px; letter-spacing: .36em; text-transform: uppercase; margin-right: -.36em; }
+.play-intro .k-intro-tag { animation: fadeUp .6s ease 1.55s both; }
+
+/* ---- botões ---- */
+.k-btn { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 7px 7px 7px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; isolation: isolate; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.k-btn > * { position: relative; z-index: 2; }
+.k-btn .arr { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.k-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.6s ease-in-out infinite; pointer-events: none; }
+.k-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -14px rgba(12, 34, 25, .6); }
+.k-btn:hover .arr { transform: rotate(-45deg) scale(1.06); }
+.k-btn-gold { background: var(--gold); color: var(--deep); }
+.k-btn-gold .arr { background: var(--deep); color: var(--gold-lt); }
+.k-btn-dark { background: var(--deep); color: #fff; }
+.k-btn-dark .arr { background: var(--gold); color: var(--deep); }
+.k-btn-dark::after { background: linear-gradient(105deg, transparent 35%, rgba(201, 167, 94, .35) 50%, transparent 65%); }
+.k-btn-line { padding: 14px 26px; border: 1.5px solid rgba(230, 207, 149, .55); color: #fff; }
+.k-btn-line::after { animation: none; background: var(--gold-lt); transform: translateY(101%); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.k-btn-line:hover { color: var(--deep); }
+.k-btn-line:hover::after { transform: none; }
+.k-btn-sm { font-size: 14px; padding: 5px 5px 5px 18px; gap: 10px; }
+.k-btn-sm .arr { width: 32px; height: 32px; }
+.k-pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); flex: none; }
+.k-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+
+/* ---- navegação ---- */
+.k-nav { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 56px; color: #fff; }
+.k-brand { display: flex; align-items: center; gap: 12px; }
+.k-word { font-family: var(--f-serif); line-height: 1; font-size: 25px; font-weight: 400; letter-spacing: .02em; }
+.k-word small { display: block; font-family: var(--f-site); font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-lt); margin-top: 6px; }
+.k-links { display: flex; gap: 4px; font-size: 14.5px; font-weight: 600; background: rgba(255, 255, 255, .07); border: 1px solid rgba(230, 207, 149, .22); backdrop-filter: blur(10px); padding: 5px; border-radius: 999px; }
+.k-links span { padding: 8px 16px; border-radius: 999px; transition: background .25s, color .25s; }
+.k-links span:first-child, .k-links span:hover { background: var(--gold-lt); color: var(--deep); }
+.k-burger { display: none; }
+
+/* ---- hero ---- */
+.k-hero { position: relative; min-height: 820px; color: #fff; background: radial-gradient(60% 70% at 85% 40%, rgba(31, 82, 64, .9), transparent 70%), radial-gradient(50% 50% at 10% 100%, rgba(201, 167, 94, .16), transparent 70%), var(--deep); overflow: hidden; }
+.k-hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 140px 56px 70px; }
+.k-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(12, 34, 25, .6); border: 1px solid rgba(201, 167, 94, .45); backdrop-filter: blur(8px); font-size: 14px; font-weight: 600; color: var(--gold-lt); }
+.k-hero h1 { font-family: var(--f-serif); font-weight: 300; font-size: 88px; line-height: .98; letter-spacing: -.025em; margin: 24px 0 24px; }
+.k-hero h1 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+.k-hero h1 .ln > span { display: block; }
+.k-hero h1 em { color: var(--gold); font-weight: 400; }
+.play-intro .k-hero h1 .ln > span { animation: kUp 1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(2.65s + var(--l, 0) * .12s); }
+.k-hero-sub { font-size: 19px; color: #D6E0D9; max-width: 540px; margin: 0; }
+.k-hero-btns { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; align-items: center; }
+.k-trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(230, 207, 149, .18); font-size: 14px; color: #C3D0C8; }
+.k-trust span { display: inline-flex; align-items: center; gap: 10px; }
+.k-trust span::before { content: ""; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+
+.k-arch-wrap { position: relative; height: 620px; }
+.k-dial { position: absolute; width: 760px; height: 760px; left: 50%; top: 50%; margin: -380px 0 0 -380px; z-index: 0; opacity: .55; pointer-events: none; }
+.k-dial .d-ring { fill: none; stroke: rgba(201, 167, 94, .35); stroke-width: 1; }
+.k-dial .d-dash { fill: none; stroke: rgba(201, 167, 94, .3); stroke-width: 1; stroke-dasharray: 2 9; }
+.k-dial .d-ticks { animation: spin 90s linear infinite; transform-origin: 200px 200px; }
+.k-dial .d-ticks line { stroke: rgba(201, 167, 94, .5); stroke-width: 1; }
+.k-dial .d-hand { stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; transform-origin: 200px 200px; animation: spin 30s linear infinite; }
+.k-arch { position: absolute; inset: 0 30px 0 30px; z-index: 1; border-radius: 300px 300px 30px 30px; overflow: hidden; background: radial-gradient(70% 55% at 50% 35%, #2B6B53, transparent 70%), linear-gradient(180deg, #1F5240, #0F2C21); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(230, 207, 149, .25); }
+.k-arch::after { content: ""; position: absolute; inset: 0; z-index: 3; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent); animation: kSweep 6s ease-in-out infinite; pointer-events: none; }
+.k-arch .art { position: absolute; inset: 0; display: grid; place-items: center; }
+.k-arch .art svg.tooth { width: 230px; height: 230px; overflow: visible; }
+.k-arch .art .t-path { fill: none; stroke: var(--gold-lt); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 400; animation: kDraw 2.4s cubic-bezier(.6, 0, .2, 1) .3s both; --len: 400; }
+.k-arch .art .t-fill { fill: url(#k-glow); opacity: .5; }
+.k-arch .spark { position: absolute; width: 22px; height: 22px; color: var(--gold-lt); animation: kTwinkle 2.6s ease-in-out infinite; z-index: 2; }
+.k-arch .s1 { left: 22%; top: 26%; } .k-arch .s2 { right: 20%; top: 38%; animation-delay: .9s; width: 16px; height: 16px; } .k-arch .s3 { left: 30%; bottom: 26%; animation-delay: 1.7s; width: 14px; height: 14px; }
+.k-arch .k-art-cap { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; z-index: 2; font-family: var(--f-serif); font-style: italic; color: var(--gold-lt); font-size: 18px; opacity: .85; }
+.k-arch .slot { z-index: 2; animation: kZoom 14s ease-in-out infinite alternate; }
+.k-float { position: absolute; z-index: 4; background: rgba(247, 243, 234, .96); color: var(--ink); border-radius: 18px; padding: 12px 16px; box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .7); display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 1.3; }
+.k-float b { display: block; font-size: 15px; }
+.k-float .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--deep); color: var(--gold-lt); display: grid; place-items: center; flex: none; }
+.k-float.f1 { left: 0; bottom: 70px; animation: kFloat 6s ease-in-out infinite; }
+.k-float.f2 { right: 0; top: 90px; animation: kFloat2 7s ease-in-out infinite; }
+.k-stars { color: var(--gold); letter-spacing: 2px; font-size: 14px; display: inline-block; }
+
+/* ---- faixa ---- */
+.k-marquee { background: var(--green); color: #fff; overflow: hidden; padding: 20px 0; border-top: 1px solid rgba(201, 167, 94, .25); border-bottom: 1px solid rgba(201, 167, 94, .25); }
+.k-marquee-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.k-marquee-track span { display: inline-flex; align-items: center; gap: 34px; padding-right: 34px; font-family: var(--f-serif); font-weight: 300; font-size: 30px; white-space: nowrap; }
+.k-marquee-track i { width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
+.k-marquee-track em { color: var(--gold-lt); }
+
+/* ---- seções ---- */
+.k-sec { padding: 100px 56px; }
+.k-label { display: inline-flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dk); margin-bottom: 16px; }
+.k-label::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.k-sec h2 { font-family: var(--f-serif); font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -.02em; margin: 0; max-width: 760px; }
+.k-sec h2 em { color: var(--gold-dk); }
+.k-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; }
+.k-head p { margin: 0; max-width: 380px; color: var(--muted); font-size: 16.5px; }
+.k-swipe { display: none; }
+
+/* ---- tratamentos ---- */
+.k-treat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.k-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 14px 14px 26px; transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s, border-color .5s; }
+.k-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 40px 60px -40px rgba(12, 34, 25, .45); }
+.k-card-media { position: relative; height: 240px; border-radius: 22px; overflow: hidden; background: radial-gradient(60% 70% at 50% 40%, #2B6B53, transparent 70%), linear-gradient(160deg, #1F5240, #0C2219); display: grid; place-items: center; }
+.k-card-media > svg { width: 92px; height: 92px; color: var(--gold-lt); position: relative; z-index: 0; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.k-card:hover .k-card-media > svg { transform: scale(1.12) rotate(-6deg); }
+.k-card-media::before { content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 1px dashed rgba(230, 207, 149, .35); animation: spin 40s linear infinite; }
+.k-card-media .slot { transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.k-card:hover .k-card-media .slot { transform: scale(1.06); }
+.k-card .n { position: absolute; z-index: 3; top: 26px; left: 28px; font-family: var(--f-serif); font-style: italic; color: var(--gold-lt); font-size: 18px; }
+.k-card-body { padding: 22px 14px 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.k-card h3 { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -.015em; }
+.k-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.k-card ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14.5px; }
+.k-card li { display: flex; gap: 10px; align-items: baseline; }
+.k-card li::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--gold); transform: rotate(45deg) translateY(-2px); }
+.k-card .more { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; color: var(--emerald); }
+.k-card .more svg { transition: transform .4s; }
+.k-card:hover .more svg { transform: translateX(5px); }
+.k-card.feat { background: var(--deep); border-color: var(--deep); color: #fff; }
+.k-card.feat p, .k-card.feat ul { color: #C3D0C8; }
+.k-card.feat .more { color: var(--gold-lt); }
+.k-card.feat .k-card-media { background: radial-gradient(60% 70% at 50% 40%, rgba(201, 167, 94, .45), transparent 70%), linear-gradient(160deg, #2B6B53, #143628); }
+
+/* ---- primeira consulta ---- */
+.k-how { background: var(--sand); }
+.k-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; padding-top: 34px; }
+.k-steps::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(12, 34, 25, .12); }
+.k-steps::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold-dk); transform-origin: left; animation: kProg 7s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes kProg { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
+.k-step .n { display: block; font-family: var(--f-serif); font-style: italic; font-weight: 300; font-size: 76px; line-height: .9; color: var(--gold-dk); margin-bottom: 16px; }
+.k-step h4 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+.k-step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ---- Dr. Leandro ---- */
+.k-doc { display: grid; grid-template-columns: 440px 1fr; gap: 70px; align-items: center; }
+.k-doc-media { position: relative; height: 620px; border-radius: 220px 220px 30px 30px; overflow: hidden; background: radial-gradient(60% 50% at 50% 30%, #2B6B53, transparent 70%), linear-gradient(180deg, #1F5240, #0C2219); display: grid; place-items: center; }
+.k-doc-media .k-mono { width: 200px; height: 200px; opacity: .9; }
+.k-doc-media .k-mono b { font-size: 104px; }
+.k-doc-media .cap { position: absolute; z-index: 3; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; background: rgba(12, 34, 25, .65); backdrop-filter: blur(8px); color: #fff; border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 12.5px; font-weight: 700; }
+.k-doc-media .cap i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.k-doc p.lead { font-size: 20px; line-height: 1.55; margin: 26px 0 0; max-width: 620px; }
+.k-creds { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.k-creds li { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line); }
+.k-creds b { display: block; font-size: 17px; }
+.k-creds span { color: var(--muted); font-size: 14.5px; }
+
+/* ---- avaliações ---- */
+.k-dark { background: var(--deep); color: #fff; position: relative; overflow: hidden; }
+.k-dark .k-label { color: var(--gold); }
+.k-dark h2 em { color: var(--gold); }
+.k-rev { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+.k-score { display: flex; align-items: flex-end; gap: 20px; margin-top: 28px; }
+.k-score b { font-family: var(--f-serif); font-weight: 300; font-size: 150px; line-height: .8; color: var(--gold); letter-spacing: -.04em; }
+.k-score div { padding-bottom: 8px; }
+.k-score .k-stars { font-size: 24px; letter-spacing: 4px; animation: kStar 1.6s cubic-bezier(.6, 0, .2, 1) both; }
+.k-score small { display: block; color: #C3D0C8; font-size: 14.5px; margin-top: 4px; }
+.k-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.k-quote { border: 1px solid rgba(230, 207, 149, .22); background: rgba(255, 255, 255, .04); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; animation: kFloat 8s ease-in-out infinite; }
+.k-quote:nth-child(2) { animation-delay: -2s; margin-top: 34px; } .k-quote:nth-child(3) { animation-delay: -4s; } .k-quote:nth-child(4) { animation-delay: -6s; margin-top: 34px; }
+.k-quote svg { color: var(--gold); width: 26px; height: 26px; }
+.k-quote b { font-family: var(--f-serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
+.k-quote span { font-size: 13px; color: #9FB0A6; }
+.k-rev-note { margin-top: 26px; font-size: 13.5px; color: #9FB0A6; display: flex; gap: 10px; align-items: center; }
+.k-rev-note svg { color: var(--gold); flex: none; }
+.k-dark .k-dial { width: 900px; height: 900px; left: auto; right: -320px; top: -200px; margin: 0; opacity: .35; }
+
+/* ---- localização ---- */
+.k-loc { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+.k-addr { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.k-addr li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.k-addr li svg { color: var(--gold-dk); flex: none; }
+.k-addr b { display: block; }
+.k-addr span { color: var(--muted); font-size: 14.5px; }
+.k-loc .k-btn { margin-top: 30px; }
+.k-map { position: relative; height: 480px; border-radius: 30px; overflow: hidden; background: #E8E1CF; border: 1px solid var(--line); }
+.k-map svg.streets { position: absolute; inset: 0; width: 100%; height: 100%; }
+#i-streets .st { stroke: #fff; fill: none; stroke-linecap: round; }
+#i-streets .av { stroke: #F4EBD5; stroke-width: 22; } #i-streets .rd { stroke-width: 9; } #i-streets .bl { fill: #DCD3BE; }
+#i-streets .route { stroke: #1F5240; stroke-width: 5; fill: none; stroke-dasharray: 10 10; animation: kRoute 1.2s linear infinite; }
+@keyframes kRoute { to { stroke-dashoffset: -20; } }
+.k-pin { position: absolute; left: 58%; top: 44%; z-index: 3; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+.k-pin .dot { width: 58px; height: 58px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--deep); display: grid; place-items: center; box-shadow: 0 16px 30px -10px rgba(12, 34, 25, .7); animation: kBounce 2.2s cubic-bezier(.3, .7, .3, 1) infinite; }
+.k-pin .dot b { transform: rotate(45deg); font-family: var(--f-serif); font-style: italic; color: var(--gold-lt); font-size: 26px; font-weight: 400; }
+@keyframes kBounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.k-pin .halo { position: absolute; bottom: -10px; width: 30px; height: 12px; border-radius: 50%; background: rgba(12, 34, 25, .3); }
+.k-pin .halo::after { content: ""; position: absolute; inset: -8px -14px; border-radius: 50%; border: 2px solid var(--emerald); animation: ping 2.2s cubic-bezier(0, 0, .2, 1) infinite; }
+.k-map-card { position: absolute; z-index: 4; left: 18px; bottom: 18px; right: 18px; background: #fff; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 20px 40px -24px rgba(12, 34, 25, .6); }
+.k-map-card b { display: block; font-size: 15px; }
+.k-map-card span { font-size: 13px; color: var(--muted); }
+.k-map-card em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--emerald); white-space: nowrap; }
+
+/* ---- chamada ---- */
+.k-cta { margin: 0 24px; border-radius: 36px; background: linear-gradient(120deg, #D6B977, var(--gold) 55%, #B8954B); color: var(--deep); padding: 84px 64px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1.4fr auto; gap: 40px; align-items: end; }
+.k-cta > * { position: relative; z-index: 2; }
+.k-cta .k-dial { position: absolute; width: 620px; height: 620px; left: auto; right: -160px; top: -240px; margin: 0; opacity: .5; z-index: 1; }
+.k-cta .k-dial .d-ring, .k-cta .k-dial .d-dash { stroke: rgba(12, 34, 25, .3); }
+.k-cta .k-dial .d-ticks line { stroke: rgba(12, 34, 25, .4); }
+.k-cta .k-dial .d-hand { stroke: var(--deep); }
+.k-cta h2 { font-family: var(--f-serif); font-weight: 300; font-size: 84px; line-height: .95; letter-spacing: -.03em; margin: 0; }
+.k-cta h2 em { font-weight: 400; }
+.k-cta p { margin: 18px 0 0; font-size: 18px; font-weight: 600; max-width: 520px; }
+
+/* ---- dúvidas ---- */
+.k-faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+.k-q { border-bottom: 1px solid var(--line); padding: 22px 0; }
+.k-q:first-child { border-top: 1px solid var(--line); }
+.k-q-h { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 700; font-size: 19px; }
+.k-q-h i { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-style: normal; flex: none; transition: transform .3s, background .3s; }
+.k-q.open .k-q-h i { background: var(--deep); color: var(--gold-lt); border-color: var(--deep); transform: rotate(45deg); }
+.k-q p { margin: 10px 60px 0 0; color: var(--muted); }
+
+/* ---- rodapé ---- */
+.k-foot { background: var(--deep); color: #C3D0C8; padding: 80px 56px 36px; margin-top: 24px; }
+.k-foot-big { font-family: var(--f-serif); font-weight: 300; font-style: italic; font-size: 190px; line-height: .85; letter-spacing: -.03em; color: var(--gold); white-space: nowrap; }
+.k-foot-big small { font-style: normal; font-family: var(--f-site); font-size: 14px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-lt); margin-left: 18px; vertical-align: middle; }
+.k-foot-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 14.5px; }
+.k-foot-row div { display: flex; gap: 28px; flex-wrap: wrap; }
+.k-foot-rt { margin-top: 18px; font-size: 13px; color: #8FA197; }
+
+/* ---- versão de celular ---- */
+@container site (max-width: 600px) {
+  .k-arch .k-art-cap { display: none; }
+  .k-cta > .k-btn { justify-self: start; }
+  .k-nav { padding: 16px 18px; }
+  .k-links, .k-nav > .k-btn { display: none; }
+  .k-burger { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid rgba(230, 207, 149, .3); }
+  .k-burger i { width: 18px; height: 2px; border-radius: 2px; background: #fff; display: block; }
+  .k-burger i:nth-child(2) { width: 12px; margin-left: 6px; }
+  .k-word { font-size: 21px; }
+  .k-word small { font-size: 9px; }
+  .k-hero { min-height: 0; }
+  .k-hero-grid { grid-template-columns: 1fr; padding: 110px 18px 40px; gap: 34px; }
+  .k-hero h1 { font-size: 52px; margin: 20px 0 18px; }
+  .k-hero-sub { font-size: 16.5px; }
+  .k-hero-btns .k-btn-line { display: none; }
+  .k-arch-wrap { height: 440px; }
+  .k-arch { inset: 0 18px; }
+  .k-arch .art svg.tooth { width: 170px; height: 170px; }
+  .k-dial { width: 560px; height: 560px; margin: -280px 0 0 -280px; }
+  .k-float { font-size: 12px; padding: 10px 12px; }
+  .k-float b { font-size: 13.5px; }
+  .k-float .ic { width: 32px; height: 32px; }
+  .k-float.f1 { bottom: 30px; } .k-float.f2 { top: 40px; }
+  .k-marquee-track span { font-size: 22px; gap: 22px; padding-right: 22px; }
+  .k-sec { padding: 64px 18px; }
+  .k-sec h2 { font-size: 40px; }
+  .k-head { flex-direction: column; align-items: start; gap: 14px; margin-bottom: 26px; }
+  .k-swipe { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--gold-dk); margin: -8px 0 16px; }
+  .k-swipe svg { animation: nudge 1.4s ease-in-out infinite; }
+  .k-treat { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none; }
+  .k-treat::-webkit-scrollbar { display: none; }
+  .k-treat > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .k-card-media { height: 200px; }
+  .k-card h3 { font-size: 28px; }
+  .k-steps { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .k-step .n { font-size: 56px; }
+  .k-doc, .k-rev, .k-loc, .k-faq { grid-template-columns: 1fr; gap: 36px; }
+  .k-doc-media { height: 460px; }
+  .k-doc p.lead { font-size: 17.5px; }
+  .k-creds { grid-template-columns: 1fr; }
+  .k-score b { font-size: 110px; }
+  .k-quotes { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .k-quote { padding: 16px; }
+  .k-quote b { font-size: 19px; }
+  .k-map { height: 380px; }
+  .k-cta { margin: 0 10px; padding: 52px 22px; grid-template-columns: 1fr; }
+  .k-cta h2 { font-size: 50px; }
+  .k-q-h { font-size: 17px; }
+  .k-q p { margin-right: 0; }
+  .k-foot { padding: 56px 18px 120px; }
+  .k-foot-big { font-size: 92px; white-space: normal; }
+  .k-foot-big small { display: block; margin: 14px 0 0; }
+}
+
+/* =====================================================================
+   LINK NA BIO (maquete) — mesma identidade
+   ===================================================================== */
+.bio.kz { width: 390px; min-height: 1240px; padding-bottom: 30px; }
+.kb-top { position: relative; height: 360px; overflow: hidden; background: radial-gradient(70% 60% at 50% 40%, #2B6B53, transparent 70%), var(--deep); }
+.kb-top .k-dial { width: 520px; height: 520px; margin: -260px 0 0 -260px; opacity: .6; }
+.kb-top .slot { z-index: 1; }
+.kb-top::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(12, 34, 25, .1) 0%, rgba(12, 34, 25, .2) 45%, var(--deep) 100%); }
+.kb-head { background: var(--deep); color: #fff; padding: 0 0 72px; }
+.kb-id { position: relative; z-index: 3; margin-top: -118px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
+.kb-id .k-mono { width: 118px; height: 118px; background: var(--deep); border-radius: 50%; box-shadow: 0 0 0 10px rgba(201, 167, 94, .12); }
+.kb-id .k-mono b { font-size: 60px; }
+.kb-name { font-family: var(--f-serif); font-weight: 300; font-size: 36px; line-height: 1; margin-top: 16px; letter-spacing: .02em; }
+.kb-sub { font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-lt); margin-top: 8px; }
+.kb-tag { color: #C3D0C8; font-size: 14.5px; margin-top: 10px; }
+.kb-cro { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--gold-lt); border: 1px solid rgba(201, 167, 94, .45); border-radius: 999px; padding: 5px 12px; }
+.kb-list { display: grid; gap: 10px; padding: 0 16px; margin-top: -48px; position: relative; z-index: 3; }
+.kb-link { position: relative; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 22px; padding: 12px 12px 12px 14px; box-shadow: 0 14px 30px -20px rgba(12, 34, 25, .6); overflow: hidden; isolation: isolate; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.kb-link:hover { transform: translateY(-2px); }
+.kb-link > * { position: relative; z-index: 2; }
+.kb-link .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--ivory); display: grid; place-items: center; flex: none; color: var(--emerald); }
+.kb-link .tx { flex: 1; min-width: 0; font-weight: 800; font-size: 15.5px; line-height: 1.25; }
+.kb-link .tx small { display: block; font-weight: 500; font-size: 12.8px; color: var(--muted); margin-top: 2px; }
+.kb-link .go { width: 34px; height: 34px; border-radius: 50%; background: var(--deep); color: var(--gold-lt); display: grid; place-items: center; flex: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.kb-link:hover .go { transform: rotate(-45deg); }
+.kb-link.main { background: var(--gold); }
+.kb-link.main .ic { background: rgba(255, 255, 255, .45); color: var(--deep); }
+.kb-link.main .tx small { color: #3B3320; }
+.kb-link.main::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .65) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.2s ease-in-out infinite; }
+.kb-sec-t { padding: 28px 18px 12px; font-family: var(--f-serif); font-weight: 400; font-size: 24px; }
+.kb-strip { overflow: hidden; }
+.kb-strip-track { display: flex; gap: 10px; width: max-content; padding-left: 16px; animation: marquee 24s linear infinite; }
+.kb-tile { position: relative; width: 170px; height: 210px; border-radius: 22px; overflow: hidden; flex: none; background: radial-gradient(70% 60% at 50% 35%, #2B6B53, transparent 70%), linear-gradient(170deg, #1F5240, #0C2219); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+.kb-tile svg { width: 46px; height: 46px; color: var(--gold-lt); }
+.kb-tile b { font-family: var(--f-serif); font-weight: 400; font-size: 21px; line-height: 1.1; }
+.kb-tile.gold { background: linear-gradient(160deg, #D6B977, #B8954B); color: var(--deep); }
+.kb-tile.gold svg { color: var(--deep); }
+.kb-mini-map { margin: 0 16px; position: relative; height: 170px; border-radius: 22px; overflow: hidden; background: #E8E1CF; }
+.kb-mini-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kb-mini-map .k-pin { left: 62%; top: 52%; }
+.kb-mini-map .k-pin .dot { width: 42px; height: 42px; }
+.kb-mini-map .k-pin .dot b { font-size: 19px; }
+.kb-mini-map .lbl { position: absolute; z-index: 4; left: 12px; bottom: 12px; background: #fff; border-radius: 12px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; }
+.kb-foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; padding: 0 20px; }
+
+.hide-price { filter: blur(9px); opacity: .8; cursor: pointer; user-select: none; transition: filter .5s ease, opacity .5s ease; }
+.hide-price.shown { filter: none; opacity: 1; }
+#chart .hide-svg { filter: blur(4px); opacity: .75; }
+.ask-chip { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--red); padding: 2px 8px; border-radius: 20px; margin-left: 6px; white-space: nowrap; }
+.plan-next { border-style: dashed; }
+.plan-next .plan-head h3 { font-size: 16px; }
+.plan-next p { font-size: 13.5px; }
+
+/* ---- equipe, Instagram, prova social ---- */
+.k-team { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.k-person { display: grid; gap: 22px; }
+.k-person-media { position: relative; aspect-ratio: 4 / 4.6; border-radius: 240px 240px 28px 28px; overflow: hidden; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 30%, #2B6B53, transparent 70%), linear-gradient(180deg, #1F5240, #0C2219); }
+.k-person-media .k-mono { width: 170px; height: 170px; opacity: .9; }
+.k-person-media .k-mono b { font-size: 88px; }
+.k-person-media .slot { transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); object-position: 50% 22%; }
+.k-person:hover .k-person-media .slot { transform: scale(1.05); }
+.k-person-media .cap { position: absolute; z-index: 3; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; background: rgba(12, 34, 25, .7); backdrop-filter: blur(8px); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; }
+.k-person-media .cap i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.k-person-media .cap:has(> [data-cfg]:empty) { display: none; }
+.k-person-body h3 { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; }
+.k-person-body .role { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dk); }
+.k-person-body p { margin: 12px 0 0; color: var(--muted); font-size: 16px; max-width: 440px; }
+.k-creds-4 { grid-template-columns: repeat(4, 1fr); margin-top: 48px; }
+.k-social { background: var(--sand); }
+.k-reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.k-reel { position: relative; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: radial-gradient(70% 50% at 50% 35%, #2B6B53, transparent 70%), linear-gradient(180deg, #1F5240, #0C2219); animation: kFloat 8s ease-in-out infinite; }
+.k-reel:nth-child(2) { animation-delay: -2s; } .k-reel:nth-child(3) { animation-delay: -4s; } .k-reel:nth-child(4) { animation-delay: -6s; }
+.k-reel::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 45%, rgba(12, 34, 25, .92)); }
+.k-reel-play { position: absolute; z-index: 3; left: 50%; top: 42%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; display: grid; place-items: center; color: var(--deep); background: rgba(230, 207, 149, .92); box-shadow: 0 0 0 0 rgba(230, 207, 149, .6); animation: kRing 2.6s ease-out infinite; }
+@keyframes kRing { 0% { box-shadow: 0 0 0 0 rgba(230, 207, 149, .55); } 100% { box-shadow: 0 0 0 22px rgba(230, 207, 149, 0); } }
+.k-reel-cap { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; color: #fff; }
+.k-reel-cap b { display: block; font-family: var(--f-serif); font-weight: 400; font-size: 21px; line-height: 1.1; }
+.k-reel-cap span { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--gold-lt); }
+.k-social .k-btn { margin-top: 32px; }
+.k-btn-dk { border-color: rgba(12, 34, 25, .35); color: var(--deep); gap: 10px; }
+.k-btn-dk:hover { color: var(--deep); }
+.k-rev-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.k-rev-tags span { font-size: 12.5px; font-weight: 600; color: var(--gold-lt); border: 1px solid rgba(230, 207, 149, .3); border-radius: 999px; padding: 6px 12px; }
+.kb-team { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
+.kb-team > div { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: grid; justify-items: center; text-align: center; gap: 2px; }
+.kb-team b { font-size: 14.5px; margin-top: 8px; }
+.kb-team small { font-size: 11.5px; color: var(--muted); }
+.kb-av { position: relative; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: linear-gradient(180deg, #1F5240, #0C2219); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--gold); }
+.kb-av .k-mono { width: 70px; height: 70px; } .kb-av .k-mono b { font-size: 36px; }
+@container site (max-width: 600px) {
+  .k-team { grid-template-columns: 1fr; gap: 34px; }
+  .k-person-media { aspect-ratio: 4 / 4.2; }
+  .k-person-body h3 { font-size: 28px; }
+  .k-creds-4 { grid-template-columns: 1fr 1fr; margin-top: 34px; }
+  .k-reels { display: flex; overflow: hidden; gap: 12px; margin: 0 -22px; padding: 0 22px; }
+  .k-reel { flex: 0 0 62%; }
+  .k-reel-cap b { font-size: 18px; }
+}
+
+/* ---- palco: Instagram ---- */
+.ig-view { width: min(100%, 860px); display: grid; gap: 18px; color: #fff; }
+.ig-head { display: flex; align-items: center; gap: 14px; }
+.ig-av { width: 56px; height: 56px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #C9A75E, #E6CF95, #1F5240, #C9A75E); display: grid; place-items: center; }
+.ig-av .k-mono { width: 50px; height: 50px; border: 2px solid #000; }
+.ig-head b { display: block; font-size: 17px; }
+.ig-head span { font-size: 13px; color: #9A9A9A; }
+.ig-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #2A2A2A; border-radius: 20px; overflow: hidden; }
+.ig-stats > div { padding: 16px 18px; border-right: 1px solid #2A2A2A; background: linear-gradient(160deg, rgba(201, 167, 94, .1), transparent 60%); }
+.ig-stats > div:last-child { border-right: 0; }
+.ig-stats b { display: block; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; font-size: 34px; line-height: 1; color: #C9A75E; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ig-stats span { display: block; margin-top: 8px; font-size: 12.5px; color: #B5B5B5; line-height: 1.35; }
+.ig-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ig-tile { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #1F5240, #0C2219); border: 1px solid #262626; animation: igIn .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k) * 70ms + .15s); }
+@keyframes igIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.ig-tile::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(0, 0, 0, .1) 30%, rgba(0, 0, 0, .88)); }
+.ig-tile.hot { box-shadow: 0 0 0 2px #C9A75E; }
+.ig-rank { position: absolute; z-index: 3; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; background: #C9A75E; color: #0C2219; font-weight: 800; font-size: 12px; display: grid; place-items: center; }
+.ig-meta { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 14px; }
+.ig-meta b { display: block; font-size: 13px; line-height: 1.2; }
+.ig-meta span { display: block; font-size: 11px; color: #E6CF95; margin-top: 3px; font-weight: 600; }
+.ig-meta small { font-size: 10.5px; color: #9A9A9A; }
+.ig-bar { position: absolute; z-index: 3; left: 0; bottom: 0; height: 4px; width: var(--w); background: #C9A75E; transform-origin: left; animation: grow 1s cubic-bezier(.6, 0, .2, 1) both; animation-delay: calc(var(--k) * 70ms + .5s); }
+.ig-src { margin: 0; font-size: 12px; color: #8A8A8A; }
+@media (max-width: 640px) {
+  .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-stats b { font-size: 24px; }
+  .ig-stats > div { padding: 12px; }
+  .ig-stats span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .kz *, .kz *::before, .kz *::after { animation: none !important; } }
+@media (max-width: 520px) { .replay { font-size: 0; gap: 0; padding: 8px; } .device button { padding: 6px 11px; } }
+.gphotos .gp { position: relative; overflow: hidden; display: grid; place-items: center; background: linear-gradient(160deg, #1F5240, #0C2219); color: #E6CF95; }
+.gphotos .gp .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gphotos .gp3 .slot { object-position: 50% 15%; }
+.device[hidden], .replay[hidden], .hint[hidden] { display: none !important; }
+.ig-tile .slot { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+</style>
+</head>
+<body>
+
+<div class="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <small>Proposta comercial</small>
+    <div class="boot-name"><span data-cfg="cliente">Clínica Kairós</span></div>
+    <div class="boot-line"></div>
+    <div class="boot-by" data-cfg="proponente">JPFORGE Creative</div>
+  </div>
+</div>
+<header class="top">
+  <div class="top-title"><strong data-cfg="cliente">Clínica Kairós</strong><span>Proposta comercial</span></div>
+  <div class="top-by" data-cfg="proponente">JPFORGE Creative</div>
+</header>
+
+<main class="layout">
+  <!-- ===================== PALCO ===================== -->
+  <section class="stage" aria-label="Demonstração">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs><radialGradient id="k-glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#E6CF95" stop-opacity=".55"/><stop offset="1" stop-color="#E6CF95" stop-opacity="0"/></radialGradient></defs>
+      <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2 1.8 3.8 3.9 4.6l1.2-1.1 1.9.9-.4 1.6c-3.7.2-7.3-3.1-7.4-6.9l1.6-.5.9 1.9z" fill="currentColor"/></symbol>
+      <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 4.2c-1.9 0-2.9.9-4.6.9S5 4 4.1 5.3C2.9 7.2 3.6 10.4 4.6 12.7c.9 2 1.1 7.1 3 7.1 1.6 0 1.5-4.6 4.4-4.6s2.8 4.6 4.4 4.6c1.9 0 2.1-5.1 3-7.1 1-2.3 1.7-5.5.5-7.4C19 4 17.3 5.1 16.6 5.1c-1.7 0-2.7-.9-4.6-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2 6.6 6.6 2-6.6 2-2 6.6-2-6.6-6.6-2 6.6-2z" fill="currentColor"/></symbol>
+      <symbol id="i-veneer" viewBox="0 0 24 24"><path d="M10.5 5.2c-1.6 0-2.4.8-3.8.8S4.6 5.1 3.9 6.2c-1 1.6-.4 4.3.4 6.2.8 1.7.9 6 2.5 6 1.3 0 1.3-3.9 3.7-3.9s2.3 3.9 3.7 3.9c1.6 0 1.7-4.3 2.5-6 .8-1.9 1.4-4.6.4-6.2-.7-1.1-2.1-.2-2.8-.2-1.4 0-2.2-.8-3.8-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M19.5 2.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-implant" viewBox="0 0 24 24"><path d="M6.6 2.8h10.8c1.6 0 2.4 1.5 1.9 3L18.4 8.6H5.6l-.9-2.8c-.5-1.5.3-3 1.9-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.6h6l-1 12.2h-4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.8 11.6h6.4M9 14.6h6M9.3 17.6h5.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-face" viewBox="0 0 24 24"><path d="M12 2.8c-4 0-6.4 3-6.4 7.4 0 5 3.2 11 6.4 11s6.4-6 6.4-11c0-4.4-2.4-7.4-6.4-7.4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 15c1.6 1.3 4 1.3 5.6 0M9 9.8h1.6M13.4 9.8H15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M20.5 3l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 17.5c0-4.5 1.6-8.3 5.5-10.5l1 1.4C8.2 10.2 7.6 12 7.6 13.4H10v4.1zm9.5 0c0-4.5 1.6-8.3 5.5-10.5l1 1.4c-2.3 1.8-2.9 3.6-2.9 5H20v4.1z" fill="currentColor"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-streets" viewBox="0 0 600 480">
+        <rect width="600" height="480" fill="#E8E1CF"/>
+        <rect class="bl" x="40" y="40" width="150" height="110" rx="10"/><rect class="bl" x="230" y="30" width="120" height="120" rx="10"/><rect class="bl" x="400" y="40" width="170" height="90" rx="10"/>
+        <rect class="bl" x="30" y="210" width="160" height="120" rx="10"/><rect class="bl" x="230" y="200" width="90" height="140" rx="10"/><rect class="bl" x="440" y="190" width="140" height="80" rx="10"/>
+        <rect class="bl" x="40" y="380" width="200" height="90" rx="10"/><rect class="bl" x="290" y="390" width="140" height="80" rx="10"/><rect class="bl" x="470" y="330" width="110" height="130" rx="10"/>
+        <rect x="360" y="190" width="60" height="120" rx="10" fill="#CBD9C5"/>
+        <path class="st av" d="M-20 175 L640 165"/><path class="st av" d="M210 -20 L205 500"/>
+        <path class="st rd" d="M-20 360 L640 350"/><path class="st rd" d="M380 -20 L370 500"/><path class="st rd" d="M-20 60 L640 300"/><path class="st rd" d="M450 300 L620 500"/>
+        <path class="route" d="M205 470 L205 268 Q206 258 216 258 L345 258"/>
+      </symbol>
+    </svg>
+
+    <!-- site -->
+    <div class="stage-view" data-view="site">
+      <div class="site-wrap">
+        <div class="browser">
+          <div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><div class="url" data-cfg="dominio">clinicakairos.com.br</div></div>
+          <div class="vp" data-base="1280" tabindex="0" aria-label="Prévia do site. Passe o mouse ou toque para rolar.">
+            <div class="sizer"><div class="inner" id="site-desktop">
+
+              <div class="fc kz">
+                <div class="k-intro" aria-hidden="true">
+                  <div class="k-intro-inner">
+                    <span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span>
+                    <div class="k-intro-word"><span>KAIRÓS</span></div>
+                    <div class="k-intro-line"></div>
+                    <div class="k-intro-tag">Odontologia integrativa</div>
+                  </div>
+                </div>
+
+                <header class="k-hero">
+                  <nav class="k-nav">
+                    <div class="k-brand"><span class="k-mono sm solid"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/></svg><b>K</b></span><div class="k-word">Kairós<small>Odontologia integrativa</small></div></div>
+                    <div class="k-links"><span>Início</span><span>Tratamentos</span><span>Dr. Leandro</span><span>Como chegar</span><span>Dúvidas</span></div>
+                    <span class="k-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="k-btn k-btn-gold k-btn-sm"><span>Agendar avaliação</span><span class="arr"><svg width="14" height="14"><use href="#arr"/></svg></span></span>
+                  </nav>
+                  <div class="k-hero-grid">
+                    <div>
+                      <span class="k-chip"><span class="k-pulse"></span>Pátio Dom Luís · Torre 2 · Sala 804</span>
+                      <h1><span class="ln" style="--l:0"><span>O tempo certo</span></span><span class="ln" style="--l:1"><span>para o seu</span></span><span class="ln" style="--l:2"><span><em>sorriso.</em></span></span></h1>
+                      <p class="k-hero-sub">Estética dental, implantes e harmonização orofacial em Fortaleza, com avaliação individual e cada etapa explicada antes de começar.</p>
+                      <div class="k-hero-btns">
+                        <span class="k-btn k-btn-gold"><span>Agendar minha avaliação</span><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></span>
+                        <span class="k-btn k-btn-line"><span>Ver tratamentos</span></span>
+                      </div>
+                      <div class="k-trust"><span>Facetas de resina</span><span>Implantes</span><span>Harmonização orofacial</span></div>
+                    </div>
+                    <div class="k-arch-wrap">
+                      <svg class="k-dial" viewBox="0 0 400 400" aria-hidden="true"><circle class="d-ring" cx="200" cy="200" r="190"/><circle class="d-dash" cx="200" cy="200" r="150"/><circle class="d-ring" cx="200" cy="200" r="112"/><g class="d-ticks"></g><line class="d-hand" x1="200" y1="200" x2="200" y2="44"/></svg>
+                      <div class="k-arch">
+                        <div class="art">
+                          <svg class="tooth" viewBox="0 0 24 24" aria-hidden="true"><path class="t-fill" d="M12 4.2c-1.9 0-2.9.9-4.6.9S5 4 4.1 5.3C2.9 7.2 3.6 10.4 4.6 12.7c.9 2 1.1 7.1 3 7.1 1.6 0 1.5-4.6 4.4-4.6s2.8 4.6 4.4 4.6c1.9 0 2.1-5.1 3-7.1 1-2.3 1.7-5.5.5-7.4C19 4 17.3 5.1 16.6 5.1c-1.7 0-2.7-.9-4.6-.9z"/><path class="t-path" d="M12 4.2c-1.9 0-2.9.9-4.6.9S5 4 4.1 5.3C2.9 7.2 3.6 10.4 4.6 12.7c.9 2 1.1 7.1 3 7.1 1.6 0 1.5-4.6 4.4-4.6s2.8 4.6 4.4 4.6c1.9 0 2.1-5.1 3-7.1 1-2.3 1.7-5.5.5-7.4C19 4 17.3 5.1 16.6 5.1c-1.7 0-2.7-.9-4.6-.9z"/></svg>
+                        </div>
+                        <svg class="spark s1"><use href="#i-spark"/></svg><svg class="spark s2"><use href="#i-spark"/></svg><svg class="spark s3"><use href="#i-spark"/></svg>
+                        <div class="k-art-cap">kairós · o momento oportuno</div>
+                        <video class="slot" src="midia/ig/DQsTcVkCQGv.mp4" poster="midia/ig/DQsTcVkCQGv.jpg" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+                      </div>
+                      <div class="k-float f2"><span class="ic"><svg width="18" height="18"><use href="#i-star"/></svg></span><div><span class="k-stars">★★★★★</span><b><span data-cfg="nota">5,0</span> nas avaliações</b>públicas da clínica</div></div>
+                      <div class="k-float f1"><span class="ic"><svg width="18" height="18"><use href="#i-shield"/></svg></span><div><b data-cfg="cro">CRO-CE 15708</b>Responsável técnico: Dr. Leandro</div></div>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="k-marquee" aria-hidden="true">
+                  <div class="k-marquee-track">
+                    <span>Facetas de resina <i></i> Implantes <i></i> <em>Harmonização orofacial</em> <i></i> Estética dental <i></i> Reabilitação oral <i></i> <em>Pátio Dom Luís</em> <i></i></span>
+                    <span>Facetas de resina <i></i> Implantes <i></i> <em>Harmonização orofacial</em> <i></i> Estética dental <i></i> Reabilitação oral <i></i> <em>Pátio Dom Luís</em> <i></i></span>
+                  </div>
+                </div>
+
+                <section class="k-sec">
+                  <div class="k-head">
+                    <div><div class="k-label">Tratamentos</div><h2>Cada sorriso tem o <em>seu tempo.</em></h2></div>
+                    <p>Antes de qualquer procedimento, uma avaliação individual: o que é indicado para você, em quantas etapas e com quais cuidados.</p>
+                  </div>
+                  <div class="k-swipe">Deslize para ver os tratamentos<svg width="16" height="16"><use href="#arr"/></svg></div>
+                  <div class="k-treat">
+                    <article class="k-card">
+                      <div class="k-card-media"><svg><use href="#i-veneer"/></svg><img class="slot" src="midia/facetas.jpg" alt="" onerror="this.remove()"></div>
+                      <span class="n">01</span>
+                      <div class="k-card-body">
+                        <h3>Facetas de resina e estética dental</h3>
+                        <p>Forma, cor e alinhamento do sorriso ajustados de maneira planejada e conservadora.</p>
+                        <ul><li>Dentes manchados, desgastados ou com espaços</li><li>Planejamento conversado antes de começar</li></ul>
+                        <span class="more">Tirar dúvida no WhatsApp <svg width="14" height="14"><use href="#arr"/></svg></span>
+                      </div>
+                    </article>
+                    <article class="k-card feat">
+                      <div class="k-card-media"><svg><use href="#i-implant"/></svg><img class="slot" src="midia/implantes.jpg" alt="" onerror="this.remove()"></div>
+                      <span class="n">02</span>
+                      <div class="k-card-body">
+                        <h3>Implantes e reabilitação oral</h3>
+                        <p>Para quem perdeu um ou mais dentes e quer voltar a mastigar e sorrir com segurança.</p>
+                        <ul><li>Avaliação com exames antes da indicação</li><li>Etapas e prazos explicados do início ao fim</li></ul>
+                        <span class="more">Tirar dúvida no WhatsApp <svg width="14" height="14"><use href="#arr"/></svg></span>
+                      </div>
+                    </article>
+                    <article class="k-card">
+                      <div class="k-card-media"><svg><use href="#i-face"/></svg><img class="slot" src="midia/harmonizacao.jpg" alt="" onerror="this.remove()"></div>
+                      <span class="n">03</span>
+                      <div class="k-card-body">
+                        <h3>Harmonização orofacial</h3>
+                        <p>Equilíbrio entre rosto e sorriso, com naturalidade como ponto de partida.</p>
+                        <ul><li>Avaliação do conjunto: rosto, sorriso e expectativa</li><li>Indicação individual, sem pacote pronto</li></ul>
+                        <span class="more">Tirar dúvida no WhatsApp <svg width="14" height="14"><use href="#arr"/></svg></span>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="k-sec k-how">
+                  <div class="k-head"><div><div class="k-label">Primeira consulta</div><h2>Do primeiro contato ao <em>sorriso pronto.</em></h2></div><p>Você sabe o que vai acontecer em cada etapa antes de decidir.</p></div>
+                  <div class="k-steps">
+                    <div class="k-step"><span class="n">i.</span><h4>Agendamento</h4><p>Escolha o melhor horário. A confirmação chega pelo WhatsApp.</p></div>
+                    <div class="k-step"><span class="n">ii.</span><h4>Avaliação</h4><p>Conversa, exame e o que você espera do tratamento.</p></div>
+                    <div class="k-step"><span class="n">iii.</span><h4>Plano explicado</h4><p>Opções, etapas, prazos e cuidados, tudo antes de começar.</p></div>
+                    <div class="k-step"><span class="n">iv.</span><h4>Acompanhamento</h4><p>Retornos marcados para cuidar do resultado com o tempo.</p></div>
+                  </div>
+                </section>
+
+                <section class="k-sec">
+                  <div class="k-head"><div><div class="k-label">Quem cuida de você</div><h2>Uma clínica <em>com rosto.</em></h2></div><p>A Kairós foi inaugurada em maio de 2025 no Pátio Dom Luís. Quem está à frente da clínica é quem recebe você na cadeira.</p></div>
+                  <div class="k-team">
+                    <article class="k-person">
+                      <div class="k-person-media"><span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span><img class="slot" src="midia/leandro.jpg" alt="Dr. Leandro Azevedo" onerror="this.remove()"><span class="cap"><i></i><span data-cfg="cro">CRO-CE 15708</span></span></div>
+                      <div class="k-person-body"><h3>Dr. Leandro Azevedo</h3><span class="role">Cirurgião-dentista · Responsável técnico</span><p>Conduz a avaliação e explica cada opção de tratamento antes de começar.</p></div>
+                    </article>
+                    <article class="k-person">
+                      <div class="k-person-media"><span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span><img class="slot" src="midia/cassia.jpg" alt="Cássia Alves" onerror="this.remove()"><span class="cap cro2"><i></i><span data-cfg="croCassia"></span></span></div>
+                      <div class="k-person-body"><h3>Cássia Alves</h3><span class="role">Cirurgiã-dentista · Cofundadora</span><p>Atendimento próximo, do primeiro contato ao acompanhamento depois do tratamento.</p></div>
+                    </article>
+                  </div>
+                  <ul class="k-creds k-creds-4">
+                    <li><b>Desde maio de 2025</b><span>Clínica nova, estrutura nova</span></li>
+                    <li><b>Hora marcada</b><span>Sem fila e com tempo para conversar</span></li>
+                    <li><b>Odontologia integrativa</b><span>Sorriso, rosto e bem-estar juntos</span></li>
+                    <li><b>Pátio Dom Luís</b><span>Torre 2, sala 804</span></li>
+                  </ul>
+                </section>
+
+                <section class="k-sec k-social">
+                  <div class="k-head"><div><div class="k-label">No Instagram</div><h2>Mais de <em>26 mil</em> reproduções.</h2></div><p>Os vídeos da clínica já foram assistidos mais de 26 mil vezes. Veja o espaço, os tratamentos e a equipe no dia a dia.</p></div>
+                  <div class="k-reels">
+                    <div class="k-reel"><img class="slot" src="midia/ig/DQsTcVkCQGv.jpg" alt="" onerror="this.remove()"><span class="k-reel-play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><div class="k-reel-cap"><b>Conheça a Kairós</b><span><svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>2,3 mil reproduções</span></div></div>
+                    <div class="k-reel"><img class="slot" src="midia/ig/DYCjLa2uLKu.jpg" alt="" onerror="this.remove()"><span class="k-reel-play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><div class="k-reel-cap"><b>Facetas de resina</b><span><svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>4,4 mil reproduções</span></div></div>
+                    <div class="k-reel"><img class="slot" src="midia/ig/DPzaWFhCSS4.jpg" alt="" onerror="this.remove()"><span class="k-reel-play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><div class="k-reel-cap"><b>Preenchimento labial</b><span><svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>6,6 mil reproduções</span></div></div>
+                    <div class="k-reel"><img class="slot" src="midia/ig/DRA69g_CaGX.jpg" alt="" onerror="this.remove()"><span class="k-reel-play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><div class="k-reel-cap"><b>Dr. Leandro explica um caso</b><span><svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>2,5 mil reproduções</span></div></div>
+                  </div>
+                  <span class="k-btn k-btn-line k-btn-dk"><svg width="18" height="18"><use href="#i-insta"/></svg><span data-cfg="instagram">@clinicakairosodonto</span></span>
+                </section>
+
+                <section class="k-sec k-dark">
+                  <svg class="k-dial" viewBox="0 0 400 400" aria-hidden="true"><circle class="d-ring" cx="200" cy="200" r="190"/><circle class="d-dash" cx="200" cy="200" r="150"/><g class="d-ticks"></g><line class="d-hand" x1="200" y1="200" x2="200" y2="44"/></svg>
+                  <div class="k-rev">
+                    <div>
+                      <div class="k-label">Avaliações</div>
+                      <h2>O que os pacientes <em>destacam.</em></h2>
+                      <div class="k-score"><b data-cfg="nota">5,0</b><div><span class="k-stars">★★★★★</span><small>nas avaliações públicas da clínica</small></div></div>
+                      <div class="k-rev-tags"><span>Atendimento cordial</span><span>Equipe acolhedora</span><span>Profissionais qualificados</span><span>Boa localização</span></div>
+                    </div>
+                    <div>
+                      <div class="k-quotes">
+                        <div class="k-quote"><svg><use href="#i-quote"/></svg><b>Eles são os melhores, muita atenção e cuidado.</b><span>Comentário no Instagram</span></div>
+                        <div class="k-quote"><svg><use href="#i-quote"/></svg><b>Eu tenho a honra de te chamar de minha dentista!</b><span>Comentário no Instagram</span></div>
+                        <div class="k-quote"><svg><use href="#i-quote"/></svg><b>Essa dupla é fora de série.</b><span>Comentário no Instagram</span></div>
+                        <div class="k-quote"><svg><use href="#i-quote"/></svg><b>Simplesmente a melhor.</b><span>Comentário no Instagram</span></div>
+                      </div>
+                      <div class="k-rev-note"><svg width="18" height="18"><use href="#i-shield"/></svg>Casos clínicos são publicados somente com autorização por escrito do paciente.</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="k-sec">
+                  <div class="k-loc">
+                    <div>
+                      <div class="k-label">Como chegar</div>
+                      <h2>No <em>Pátio Dom Luís.</em></h2>
+                      <ul class="k-addr">
+                        <li><svg width="22" height="22"><use href="#i-pin"/></svg><div><b>Torre 2 · Sala 804</b><span data-cfg="endereco">Pátio Dom Luís, Fortaleza – CE</span></div></li>
+                        <li><svg width="22" height="22"><use href="#i-cal"/></svg><div><b>Atendimento com hora marcada</b><span>Agende pelo WhatsApp</span></div></li>
+                        <li><svg width="22" height="22"><use href="#i-whats"/></svg><div><b data-cfg="whatsapp">(85) 98485-0898</b><span>Recepção da clínica</span></div></li>
+                      </ul>
+                      <span class="k-btn k-btn-dark"><span>Abrir rota no mapa</span><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></span>
+                    </div>
+                    <div class="k-map">
+                      <svg class="streets" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice"><use href="#i-streets"/></svg>
+                      <div class="k-pin"><span class="dot"><b>K</b></span><span class="halo"></span></div>
+                      <div class="k-map-card"><div><b>Clínica Kairós Odontologia</b><span>Pátio Dom Luís · Torre 2 · Sala 804</span></div><em>Como chegar ›</em></div>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="k-cta">
+                  <svg class="k-dial" viewBox="0 0 400 400" aria-hidden="true"><circle class="d-ring" cx="200" cy="200" r="190"/><circle class="d-dash" cx="200" cy="200" r="150"/><g class="d-ticks"></g><line class="d-hand" x1="200" y1="200" x2="200" y2="44"/></svg>
+                  <div><h2>Este pode ser o <em>momento certo.</em></h2><p>Agende sua avaliação. Você escolhe o horário e recebe a confirmação no WhatsApp.</p></div>
+                  <span class="k-btn k-btn-dark"><span>Agendar avaliação</span><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></span>
+                </div>
+
+                <section class="k-sec">
+                  <div class="k-faq">
+                    <div><div class="k-label">Dúvidas</div><h2>Perguntas que mais <em>recebemos.</em></h2></div>
+                    <div>
+                      <div class="k-q open"><div class="k-q-h">Como funciona a primeira avaliação?<i>+</i></div><p>É uma consulta para entender o que você espera, examinar e explicar as opções. Nada é feito sem você conhecer antes as etapas, os prazos e os cuidados.</p></div>
+                      <div class="k-q"><div class="k-q-h">Faceta de resina desgasta o dente?<i>+</i></div></div>
+                      <div class="k-q"><div class="k-q-h">Qualquer pessoa pode fazer implante?<i>+</i></div></div>
+                      <div class="k-q"><div class="k-q-h">A harmonização fica artificial?<i>+</i></div></div>
+                    </div>
+                  </div>
+                </section>
+
+                <footer class="k-foot">
+                  <div class="k-foot-big">Kairós<small>Odontologia integrativa</small></div>
+                  <div class="k-foot-row">
+                    <div><span data-cfg="instagram">@clinicakairosodonto</span><span data-cfg="whatsapp">(85) 98485-0898</span><span>Pátio Dom Luís · Torre 2 · Sala 804</span></div>
+                    <span>Fortaleza – CE</span>
+                  </div>
+                  <div class="k-foot-rt">Responsável técnico: Dr. Leandro · <span data-cfg="cro">CRO-CE 15708</span></div>
+                </footer>
+              </div>
+
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone phone-site">
+        <div class="vp" data-base="390" tabindex="0" aria-label="Prévia do site no celular. Passe o mouse ou toque para rolar.">
+          <div class="sizer"><div class="inner" id="site-mobile"></div></div>
+          <div class="m-bar"><span><b>Agendar avaliação</b><small>Confirmação pelo WhatsApp</small></span><span class="m-bar-btn"><svg width="20" height="20"><use href="#i-whats"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- link na bio -->
+    <div class="stage-view" data-view="bio" hidden>
+      <div class="phone phone-lg">
+        <div class="vp" data-base="390" tabindex="0" aria-label="Prévia do link na bio. Passe o mouse ou toque para rolar.">
+          <div class="sizer"><div class="inner" id="bio-root">
+            <div class="fc kz bio">
+              <div class="k-intro" aria-hidden="true">
+                <div class="k-intro-inner">
+                  <span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span>
+                  <div class="k-intro-word" style="font-size:34px"><span>KAIRÓS</span></div>
+                  <div class="k-intro-line" style="width:160px"></div>
+                  <div class="k-intro-tag" style="font-size:11px">Odontologia integrativa</div>
+                </div>
+              </div>
+              <div class="kb-top">
+                <svg class="k-dial" viewBox="0 0 400 400" aria-hidden="true"><circle class="d-ring" cx="200" cy="200" r="190"/><circle class="d-dash" cx="200" cy="200" r="150"/><circle class="d-ring" cx="200" cy="200" r="112"/><g class="d-ticks"></g><line class="d-hand" x1="200" y1="200" x2="200" y2="44"/></svg>
+                <video class="slot" src="midia/ig/DQsTcVkCQGv.mp4" poster="midia/ig/DQsTcVkCQGv.jpg" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+              </div>
+              <div class="kb-head">
+                <div class="kb-id">
+                  <span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span>
+                  <div class="kb-name">Kairós</div>
+                  <div class="kb-sub">Odontologia integrativa</div>
+                  <div class="kb-tag">Estética dental, implantes e harmonização<br>Pátio Dom Luís · Fortaleza</div>
+                  <span class="kb-cro"><svg width="14" height="14"><use href="#i-check"/></svg>RT Dr. Leandro · <span data-cfg="cro">CRO-CE 15708</span></span>
+                </div>
+              </div>
+              <div class="kb-list">
+                <div class="kb-link main"><span class="ic"><svg width="22" height="22"><use href="#i-cal"/></svg></span><span class="tx">Agendar minha avaliação<small>Confirmação pelo WhatsApp</small></span><span class="go"><svg width="14" height="14"><use href="#arr"/></svg></span></div>
+                <div class="kb-link"><span class="ic"><svg width="22" height="22"><use href="#i-veneer"/></svg></span><span class="tx">Facetas e estética dental<small>Como funciona e para quem é</small></span><span class="go"><svg width="14" height="14"><use href="#arr"/></svg></span></div>
+                <div class="kb-link"><span class="ic"><svg width="22" height="22"><use href="#i-implant"/></svg></span><span class="tx">Implantes e reabilitação<small>Etapas e prazos explicados</small></span><span class="go"><svg width="14" height="14"><use href="#arr"/></svg></span></div>
+                <div class="kb-link"><span class="ic"><svg width="22" height="22"><use href="#i-face"/></svg></span><span class="tx">Harmonização orofacial<small>Naturalidade em primeiro lugar</small></span><span class="go"><svg width="14" height="14"><use href="#arr"/></svg></span></div>
+                <div class="kb-link"><span class="ic"><svg width="22" height="22"><use href="#i-insta"/></svg></span><span class="tx">Conheça a clínica por dentro<small>Vídeo com 2,3 mil reproduções</small></span><span class="go"><svg width="14" height="14"><use href="#arr"/></svg></span></div>
+              </div>
+              <div class="kb-sec-t">Quem atende</div>
+              <div class="kb-team">
+                <div><span class="kb-av"><span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span><img class="slot" src="midia/leandro.jpg" alt="" onerror="this.remove()"></span><b>Dr. Leandro</b><small data-cfg="cro">CRO-CE 15708</small></div>
+                <div><span class="kb-av"><span class="k-mono"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/><g class="ticks"></g><line class="hand" x1="80" y1="80" x2="80" y2="26"/></svg><b>K</b></span><img class="slot" src="midia/cassia.jpg" alt="" onerror="this.remove()"></span><b>Cássia Alves</b><small>Cirurgiã-dentista</small></div>
+              </div>
+              <div class="kb-sec-t">Tratamentos</div>
+              <div class="kb-strip">
+                <div class="kb-strip-track">
+                  <div class="kb-tile"><svg><use href="#i-veneer"/></svg><b>Facetas de resina</b></div>
+                  <div class="kb-tile gold"><svg><use href="#i-implant"/></svg><b>Implantes</b></div>
+                  <div class="kb-tile"><svg><use href="#i-face"/></svg><b>Harmonização orofacial</b></div>
+                  <div class="kb-tile gold"><svg><use href="#i-tooth"/></svg><b>Estética dental</b></div>
+                  <div class="kb-tile"><svg><use href="#i-veneer"/></svg><b>Facetas de resina</b></div>
+                  <div class="kb-tile gold"><svg><use href="#i-implant"/></svg><b>Implantes</b></div>
+                  <div class="kb-tile"><svg><use href="#i-face"/></svg><b>Harmonização orofacial</b></div>
+                  <div class="kb-tile gold"><svg><use href="#i-tooth"/></svg><b>Estética dental</b></div>
+                </div>
+              </div>
+              <div class="kb-sec-t">Como chegar</div>
+              <div class="kb-mini-map">
+                <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice"><use href="#i-streets"/></svg>
+                <div class="k-pin"><span class="dot"><b>K</b></span><span class="halo"></span></div>
+                <span class="lbl">Pátio Dom Luís · Torre 2 · Sala 804</span>
+              </div>
+              <div class="kb-link" style="margin:14px 16px 0"><span class="ic"><svg width="22" height="22"><use href="#i-insta"/></svg></span><span class="tx">Instagram<small data-cfg="instagram">@clinicakairosodonto</small></span><span class="go"><svg width="14" height="14"><use href="#arr"/></svg></span></div>
+              <div class="kb-foot">Responsável técnico: Dr. Leandro · <span data-cfg="cro">CRO-CE 15708</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google -->
+    <div class="stage-view" data-view="google" hidden>
+      <div class="gview">
+        <div class="gcard">
+          <div class="gsearch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>dentista pátio dom luís</div>
+          <div class="gphotos gph">
+            <div class="gp gp1"><span class="k-mono sm solid" style="width:64px;height:64px"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/></svg><b style="font-size:34px">K</b></span><img class="slot" src="midia/recepcao.jpg" alt="" onerror="this.remove()"></div>
+            <div class="gp gp2"><svg width="40" height="40"><use href="#i-implant"/></svg><img class="slot" src="midia/implantes.jpg" alt="" onerror="this.remove()"></div>
+            <div class="gp gp3"><svg width="40" height="40"><use href="#i-veneer"/></svg><img class="slot" src="midia/fundadores.jpg" alt="" onerror="this.remove()"></div>
+          </div>
+          <div class="gbody">
+            <h4>Clínica Kairós Odontologia</h4>
+            <div class="meta"><b style="color:#1F1F1F" data-cfg="nota">5,0</b> <span style="color:#F4B400">★★★★★</span> (<span data-cfg="notaQtd">6</span>) · Dentista</div>
+            <div class="meta">Pátio Dom Luís, Torre 2, Sala 804 · Fortaleza</div>
+            <div class="open">Atende com hora marcada</div>
+            <div class="gbtns">
+              <span class="on"><i>⌂</i>Site</span>
+              <span class="on"><i>✆</i>WhatsApp</span>
+              <span class="on"><i>➤</i>Rotas</span>
+              <span><i>☎</i>Ligar</span>
+            </div>
+          </div>
+        </div>
+        <ul class="gnotes">
+          <li><b>Categoria e tratamentos</b><span>Dentista, com estética, implantes e harmonização descritos</span></li>
+          <li><b>Fotos da clínica e da equipe</b><span>Recepção, consultório e o Dr. Leandro</span></li>
+          <li><b>Site, WhatsApp e rotas ligados</b><span>Quem pesquisa já sai com o agendamento encaminhado</span></li>
+          <li><b>Roteiro de avaliações</b><span>Pedir com respeito ao fim de cada tratamento e responder todas</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="stage-view" data-view="insta" hidden>
+      <div class="ig-view">
+        <div class="ig-head">
+          <span class="ig-av"><span class="k-mono sm solid"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="72"/></svg><b>K</b></span></span>
+          <div><b data-cfg="instagram">@clinicakairosodonto</b><span>1.165 seguidores · 16 publicações · último post em 07/05/2026</span></div>
+        </div>
+        <div class="ig-stats">
+          <div><b data-count="26526">26.526</b><span>reproduções somadas nos 8 vídeos</span></div>
+          <div><b data-count="217">217</b><span>curtidas na inauguração, o post mais curtido</span></div>
+          <div><b data-count="17">17</b><span>curtidas no último vídeo, que teve 4.451 reproduções</span></div>
+        </div>
+        <div class="ig-grid"><div class="ig-tile" style="--k:0"><img class="slot" src="midia/ig/DPzaWFhCSS4.jpg" alt="" onerror="this.remove()"><span class="ig-rank">1</span><div class="ig-meta"><b>Preenchimento labial</b><span>6.666 reproduções · 71 curtidas</span><small>out/2025</small></div><i class="ig-bar" style="--w:100%"></i></div><div class="ig-tile hot" style="--k:1"><img class="slot" src="midia/ig/DYCjLa2uLKu.jpg" alt="" onerror="this.remove()"><span class="ig-rank">2</span><div class="ig-meta"><b>Facetas de resina</b><span>4.451 reproduções · 17 curtidas</span><small>mai/2026</small></div><i class="ig-bar" style="--w:67%"></i></div><div class="ig-tile" style="--k:2"><img class="slot" src="midia/ig/DLILKg6xYPP.jpg" alt="" onerror="this.remove()"><span class="ig-rank">3</span><div class="ig-meta"><b>Cuidado com a pele</b><span>3.586 reproduções · 71 curtidas</span><small>jun/2025</small></div><i class="ig-bar" style="--w:54%"></i></div><div class="ig-tile" style="--k:3"><img class="slot" src="midia/ig/DKusKcJJbSH.jpg" alt="" onerror="this.remove()"><span class="ig-rank">4</span><div class="ig-meta"><b>Dia dos Namorados</b><span>3.273 reproduções · 87 curtidas</span><small>jun/2025</small></div><i class="ig-bar" style="--w:49%"></i></div><div class="ig-tile" style="--k:4"><img class="slot" src="midia/ig/DKK-_lFJLgV.jpg" alt="" onerror="this.remove()"><span class="ig-rank">5</span><div class="ig-meta"><b>Harmonia dos lábios</b><span>2.804 reproduções · 113 curtidas</span><small>mai/2025</small></div><i class="ig-bar" style="--w:42%"></i></div><div class="ig-tile" style="--k:5"><img class="slot" src="midia/ig/DRA69g_CaGX.jpg" alt="" onerror="this.remove()"><span class="ig-rank">6</span><div class="ig-meta"><b>Caso de preenchimento</b><span>2.461 reproduções · 36 curtidas</span><small>nov/2025</small></div><i class="ig-bar" style="--w:37%"></i></div><div class="ig-tile" style="--k:6"><img class="slot" src="midia/ig/DQsTcVkCQGv.jpg" alt="" onerror="this.remove()"><span class="ig-rank">7</span><div class="ig-meta"><b>Conheça a Kairós</b><span>2.350 reproduções · 101 curtidas</span><small>nov/2025</small></div><i class="ig-bar" style="--w:35%"></i></div><div class="ig-tile" style="--k:7"><img class="slot" src="midia/ig/DLYCa1bvviH.jpg" alt="" onerror="this.remove()"><span class="ig-rank">8</span><div class="ig-meta"><b>Botox além da estética</b><span>935 reproduções · 17 curtidas</span><small>jun/2025</small></div><i class="ig-bar" style="--w:14%"></i></div></div>
+        <p class="ig-src">Dados públicos do perfil, coletados em 09/12/2026. Reprodução não é pessoa única: o número serve como ordem de grandeza.</p>
+      </div>
+    </div>
+
+    <!-- gráfico -->
+    <div class="stage-view" data-view="chart" hidden>
+      <div class="chart-card">
+        <div class="vs">
+          <div class="vs-head">
+            <div><h3>Poucos tratamentos pagam o investimento</h3><p>Lucro de um tratamento comparado ao valor do site e do Google</p></div>
+            <div class="vs-mult"><b id="vs-x" class="hide-price" title="Clique para revelar">3</b><span>tratamentos</span></div>
+          </div>
+          <div class="vs-row"><span>Investimento <em class="ask-chip">valor em Planos</em></span><div class="vs-bar"><i id="vs-inv"></i></div><b id="vs-inv-v" class="hide-price" title="Clique para revelar">R$ 2.744</b></div>
+          <div class="vs-row hot"><span>Lucro de 1 tratamento</span><div class="vs-bar"><i id="vs-sale"></i></div><b id="vs-sale-v">R$ 1.250</b></div>
+        </div>
+        <div class="chart-head">
+          <h4>Retorno esperado mês a mês</h4>
+          <div class="legend">
+            <span><i style="background:var(--gold)"></i>Lucro acumulado</span>
+            <span><i style="background:var(--white)"></i>Investimento</span>
+          </div>
+        </div>
+        <div id="chart" role="img" aria-label="Gráfico do lucro acumulado esperado comparado ao investimento"></div>
+        <div class="chart-foot" id="chart-foot"></div>
+      </div>
+    </div>
+
+    <div class="device" id="device" role="group" aria-label="Ver o site em">
+      <button type="button" data-d="mobile" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="1" width="6" height="10" rx="1.5"/></svg>Celular</button>
+      <button type="button" data-d="desktop" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="10" height="7" rx="1"/><path d="M4 11h4"/></svg>Computador</button>
+    </div>
+    <button class="replay" id="replay" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3.5H6"/></svg>Rever abertura</button>
+    <div class="hint" id="hint"><span class="mouse">Passe o mouse sobre a tela para rolar</span><span class="touch">Toque na tela para rolar</span></div>
+  </section>
+
+  <!-- ===================== APRESENTAÇÃO ===================== -->
+  <aside class="deck" aria-label="Apresentação">
+    <nav class="chips" id="chips" aria-label="Etapas da proposta"></nav>
+    <div class="deck-progress"><i id="progress"></i></div>
+    <div class="slides" id="slides">
+
+      <article class="slide" data-slide="visao" data-stage="site" data-label="Visão geral">
+        <div class="kicker">Proposta para <span data-cfg="cliente">Clínica Kairós</span></div>
+        <h1>Os vídeos somam 26 mil reproduções. O último teve 4.451 e só 17 curtidas.</h1>
+        <p>Analisei os 16 posts do @clinicakairosodonto. <strong>O conteúdo já alcança muito além dos 1.165 seguidores.</strong> O que falta é um lugar que transforme quem assiste em quem agenda, e que continue trabalhando nos meses sem post: o último saiu em 7 de maio.</p>
+        <div class="stat"><b data-count="26526">26.526</b><span>reproduções nos 8 vídeos do perfil</span><small>Mais de 22 vezes o número de seguidores. Só o vídeo de preenchimento labial teve 6.666.</small></div>
+        <div class="pieces">
+          <button class="piece" data-go="site"><b>Site da clínica</b><span>Tratamentos, Dr. Leandro e agendamento em um só lugar</span><em>›</em></button>
+          <button class="piece" data-go="bio"><b>Link na bio</b><span>Do Instagram direto para a avaliação</span><em>›</em></button>
+          <button class="piece" data-go="google"><b>Perfil no Google</b><span>Para quem pesquisa dentista perto do Pátio Dom Luís</span><em>›</em></button>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="prova" data-stage="insta" data-label="Instagram" hidden>
+        <div class="kicker">O que já funciona</div>
+        <h2>O rosto de vocês é o que mais engaja.</h2>
+        <p>Os dois posts mais curtidos não são de procedimento: são a inauguração (<strong>217 curtidas e 23 comentários</strong>) e o Dia dos Namorados com vocês dois (141). E nos comentários os pacientes falam das pessoas:</p>
+        <ul class="ticks">
+          <li><div><b>“Eles são os melhores, muita atenção e cuidado.”</b></div></li>
+          <li><div><b>“Eu tenho a honra de te chamar de minha dentista!”</b></div></li>
+          <li><div><b>“Essa dupla é fora de série.”</b></div></li>
+        </ul>
+        <p>Por isso o site coloca a equipe com nome e rosto, os vídeos do Instagram e esses comentários como prova, e abre com o vídeo do espaço.</p>
+        <p class="note">Comentários usados sem o nome de quem escreveu. Antes de publicar, a clínica confirma se quer usar depoimentos e quais.</p>
+      </article>
+
+      <article class="slide" data-slide="conceito" data-stage="site" data-label="Conceito" hidden>
+        <div class="kicker">Posicionamento</div>
+        <h2>“Kairós” já é um conceito pronto.</h2>
+        <p>Em grego, <strong>kairós é o momento oportuno</strong>. Vocês mesmos já escreveram: “Kairós: mais do que um momento, o tempo certo para o seu bem-estar.” É justamente a decisão que o paciente adia, e o site inteiro parte daí.</p>
+        <ul class="ticks">
+          <li><div><b>Assinatura</b><small>“O tempo certo para o seu sorriso”, derivada da frase que vocês já usam</small></div></li>
+          <li><div><b>Símbolo</b><small>Um relógio de sol em volta do K, nas cores verde e dourado que a clínica já usa</small></div></li>
+          <li><div><b>Tom de voz</b><small>Acolhedor e técnico, sem promessa de resultado</small></div></li>
+        </ul>
+        <p class="note">O logo e as cores da prévia são uma leitura da identidade atual do Instagram. No projeto usamos os arquivos oficiais da clínica.</p>
+      </article>
+
+      <article class="slide" data-slide="site" data-stage="site" data-label="Site" hidden>
+        <div class="kicker">Peça 1 de 3</div>
+        <h2>O site da clínica</h2>
+        <p>Feito para quem está pesquisando um tratamento e precisa de segurança antes de marcar.</p>
+        <ul class="ticks">
+          <li><div><b>Agendamento na primeira tela</b><small>O pedido chega pronto no WhatsApp da recepção</small></div></li>
+          <li><div><b>Tratamentos explicados</b><small>Facetas, implantes e harmonização: para quem é e como é a avaliação</small></div></li>
+          <li><div><b>Equipe com rosto</b><small>Dr. Leandro e Cássia com nome, foto e CRO</small></div></li>
+          <li><div><b>Vídeos e comentários do Instagram</b><small>Prova social real, já produzida por vocês</small></div></li>
+          <li><div><b>Avaliações e como chegar</b><small>Nota pública e o caminho até o Pátio Dom Luís</small></div></li>
+          <li><div><b>Versão para celular</b><small>Botão de agendar fixo na tela, como no seletor “Celular” do palco</small></div></li>
+          <li><div><b>Abertura animada com a marca</b><small>Use “Rever abertura”, no canto do palco</small></div></li>
+        </ul>
+        <p class="note">A prévia já usa vídeos e fotos do Instagram da clínica. No projeto, entram as versões originais em alta qualidade.</p>
+      </article>
+
+      <article class="slide" data-slide="regras" data-stage="site" data-label="Regras do CFO" hidden>
+        <div class="kicker">Publicidade odontológica</div>
+        <h2>Bonito e dentro do Código de Ética</h2>
+        <p>Publicidade de odontologia tem regras próprias. O site e as peças já nascem respeitando essas regras, e isso protege o registro do Dr. Leandro.</p>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead><tr><th></th><th>O que não entra</th><th>O que entra no lugar</th></tr></thead>
+            <tbody>
+              <tr><td>Preço</td><td>Valores, descontos e parcelamento</td><td>Agendamento de avaliação</td></tr>
+              <tr><td>Promoções</td><td>“Ofertas especiais”, “condições especiais”</td><td>Convite para a avaliação</td></tr>
+              <tr><td>Gratuidade</td><td>“Avaliação grátis”</td><td>Avaliação individual com o Dr. Leandro</td></tr>
+              <tr><td>Resultado</td><td>Promessa de resultado</td><td>Etapas e cuidados explicados</td></tr>
+              <tr><td>Casos clínicos</td><td>Fotos sem autorização</td><td>Casos com autorização por escrito do paciente</td></tr>
+              <tr><td>Identificação</td><td>Peça sem responsável</td><td>Nome e CRO do responsável técnico</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Alguns posts atuais usam “ofertas especiais” e “condições especiais”. No site essa linguagem fica de fora. Seguimos o Código de Ética Odontológica e as resoluções do CFO, e a clínica aprova cada peça antes de publicar.</p>
+      </article>
+
+      <article class="slide" data-slide="bio" data-stage="bio" data-label="Link na bio" hidden>
+        <div class="kicker">Peça 2 de 3</div>
+        <h2>Link na bio que leva à avaliação</h2>
+        <p>Quem chega pelo Instagram quer agendar ou entender um tratamento. O link na bio leva direto para isso, com a identidade da clínica.</p>
+        <ul class="ticks">
+          <li><div><b>Primeiro botão: agendar avaliação</b><small>A mensagem do WhatsApp já vai pronta</small></div></li>
+          <li><div><b>Um botão por tratamento</b><small>Cada um leva para a página certa do site</small></div></li>
+          <li><div><b>Como chegar</b><small>Rota até o Pátio Dom Luís com um toque</small></div></li>
+          <li><div><b>Avaliações</b><small>Para ver e deixar a sua</small></div></li>
+        </ul>
+        <p class="note">Site, link na bio e Google com a mesma marca: o paciente reconhece a clínica em qualquer porta de entrada.</p>
+      </article>
+
+      <article class="slide" data-slide="google" data-stage="google" data-label="Google" hidden>
+        <div class="kicker">Peça 3 de 3</div>
+        <h2>Perfil da Empresa no Google</h2>
+        <p>É o cartão que aparece quando alguém pesquisa “dentista” perto do Pátio Dom Luís. Completo e ligado ao site, ele leva quem pesquisa até o agendamento.</p>
+        <ul class="ticks">
+          <li><div><b>Categoria e tratamentos corretos</b><small>Estética, implantes e harmonização descritos</small></div></li>
+          <li><div><b>Fotos organizadas</b><small>Recepção, consultório, equipe e Dr. Leandro</small></div></li>
+          <li><div><b>Botões de site, WhatsApp e rotas</b><small>Ligados às peças novas</small></div></li>
+          <li><div><b>Roteiro de avaliações</b><small>Pedir com respeito ao fim do tratamento e responder todas</small></div></li>
+        </ul>
+        <p class="note">A nota 5,0 com 6 avaliações aparece no diretório DentMap, que a atribui ao Google; confirmamos no perfil original antes de usar. O Google ordena por relevância, distância e reputação, e nenhuma posição é garantida.</p>
+      </article>
+
+      <article class="slide" data-slide="retorno" data-stage="chart" data-label="Retorno" hidden>
+        <div class="kicker">Investimento e retorno</div>
+        <h2>Poucos tratamentos pagam o site</h2>
+        <p>Ajuste com os números da clínica. O gráfico se atualiza na hora.</p>
+        <div class="calc">
+          <div class="field"><label for="in-ticket">Valor médio de um tratamento</label><div class="box"><span class="unit">R$&nbsp;</span><input type="number" id="in-ticket" min="0" step="100" value="2500"></div></div>
+          <div class="field"><label for="in-margem">Lucro sobre o valor</label><div class="box"><input type="number" id="in-margem" min="0" max="100" step="5" value="50"><span class="unit">%</span></div></div>
+          <div class="field"><label for="in-contatos">Avaliações por mês vindas do site e do Google</label><div class="box"><input type="number" id="in-contatos" min="0" step="1" value="4"></div></div>
+          <div class="field"><label for="in-conv">Avaliações que viram tratamento</label><div class="box"><input type="number" id="in-conv" min="0" max="100" step="5" value="30"><span class="unit">%</span></div></div>
+          <label class="check field-wide" for="in-google"><input type="checkbox" id="in-google" checked>Incluir o Perfil no Google no investimento</label>
+        </div>
+        <div class="results">
+          <div><span>Lucro por tratamento</span><b id="r-venda">—</b></div>
+          <div><span>Tratamentos para pagar o investimento</span><b id="r-vezes" class="hide-price" title="Clique para revelar">—</b></div>
+          <div class="hl"><span>Retorno esperado em</span><b id="r-pay">—</b></div>
+        </div>
+        <p class="note">Valores de exemplo, conservadores. A conta usa o lucro, não o valor cobrado, para ficar honesta. Os números reais saem da agenda da clínica.</p>
+      </article>
+
+      <article class="slide" data-slide="autoridade" data-stage="google" data-label="Autoridade" hidden>
+        <div class="kicker">Percepção do paciente</div>
+        <h2>Instagram atrai. Site e Google dão segurança.</h2>
+        <p>Antes de marcar um implante ou uma harmonização, o paciente quer ter certeza de quem vai atendê-lo.</p>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead><tr><th></th><th>Só Instagram</th><th>Com site e Google</th></tr></thead>
+            <tbody>
+              <tr><td>Quem encontra</td><td>Quem já segue</td><td>Também quem pesquisa no Google</td></tr>
+              <tr><td>Tratamentos</td><td>Espalhados no feed</td><td>Explicados, um a um</td></tr>
+              <tr><td>Agendamento</td><td>Depende do direct</td><td>WhatsApp com o pedido pronto</td></tr>
+              <tr><td>Confiança</td><td>Perfil parado desde 7 de maio</td><td>CRO, avaliações e casos autorizados</td></tr>
+              <tr><td>Meses sem post</td><td>A clínica some</td><td>Site e Google continuam trabalhando</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="planos" data-stage="site" data-label="Planos" hidden>
+        <div class="kicker">Investimento</div>
+        <h2>Planos</h2>
+        <div class="plans">
+          <div class="plan plan-main">
+            <div class="plan-head"><h3>Site da clínica e link na bio</h3><div class="price"><b data-cfg="precoSite" data-fmt="brl">R$ 2.447</b><small>pagamento único</small></div></div>
+            <ul class="ticks">
+              <li><div>Página completa: tratamentos, Dr. Leandro, avaliações, como chegar e dúvidas</div></li>
+              <li><div>Versão para celular e computador</div></li>
+              <li><div>Agendamento e botões ligados ao WhatsApp da recepção</div></li>
+              <li><div>Link na bio com a identidade da clínica</div></li>
+              <li><div>Textos dentro das regras do CFO e configuração básica para buscas</div></li>
+            </ul>
+          </div>
+          <div class="plan">
+            <div class="plan-head"><h3>Perfil no Google</h3><div class="price"><s data-cfg="precoGoogleDe" data-fmt="brl">R$ 497</s><b data-cfg="precoGooglePor" data-fmt="brl">R$ 297</b></div></div>
+            <span class="tag">Condição para quem fecha junto com o site</span>
+            <ul class="ticks">
+              <li><div>Revisão completa do perfil</div></li>
+              <li><div>Fotos, categoria, tratamentos e horário</div></li>
+              <li><div>Botões de site, WhatsApp e rotas ligados</div></li>
+              <li><div>Roteiro para pedir e responder avaliações</div></li>
+            </ul>
+          </div>
+          <div class="total"><span>Site + Google</span><b id="total-combo">R$ 2.744</b></div>
+          <div class="plan plan-next">
+            <div class="plan-head"><h3>Próxima fase (opcional): conteúdo e tráfego</h3></div>
+            <p>Captação de vídeos com o Dr. Leandro, linha editorial (atração, educação, autoridade e agendamento) e campanhas pagas. Proposta separada, depois do site no ar.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="proximos" data-stage="site" data-label="Próximos passos" hidden>
+        <div class="kicker">Como seguimos</div>
+        <h2>Próximos passos</h2>
+        <ol class="steps">
+          <li><div><b>Aprovação da proposta</b><small>Escolha do plano e da forma de pagamento</small></div></li>
+          <li><div><b>Envio do material</b><small>Logo, fotos da clínica e da equipe, vídeos e casos autorizados</small></div></li>
+          <li><div><b>Primeira versão</b><small>Site e link na bio para a clínica revisar</small></div></li>
+          <li><div><b>Revisão do Dr. Leandro</b><small>Textos, tratamentos e conformidade com o CFO</small></div></li>
+          <li><div><b>Publicação</b><small>Site no ar, link no Instagram e perfil do Google atualizado</small></div></li>
+        </ol>
+        <div class="contact">
+          <div><small>Para aprovar, fale comigo no WhatsApp</small><br><b id="contato" data-cfg="contato">(85) 90000-0000</b></div>
+          <button class="btn btn-red shine" id="copy"><span style="position:relative;z-index:2">Copiar número</span></button>
+        </div>
+      </article>
+
+    </div>
+    <div class="deck-foot">
+      <button class="btn btn-back" id="prev"><span class="arr">←</span> Anterior</button>
+      <span class="counter" id="counter">1 / 10</span>
+      <button class="btn btn-red btn-go shine" id="next"><span>Próximo</span><span class="arr"><svg width="14" height="14"><use href="#arr"/></svg></span></button>
+    </div>
+  </aside>
+</main>
+<script>
+/* ===== EDITE AQUI ===== */
+const CONFIG = {
+  cliente: "Clínica Kairós",
+  dominio: "clinicakairos.com.br",       // sugestão: confirmar disponibilidade
+  cro: "CRO-CE 15708",
+  croCassia: "",                        // CRO da Cássia: preencher quando confirmar (vazio = não aparece)
+  whatsapp: "(85) 98485-0898",          // confere com o panfleto da clínica no Instagram
+  instagram: "@clinicakairosodonto",
+  endereco: "Rua Marcos Macedo, 1315 · Fortaleza – CE",
+  nota: "5,0",                          // CONFIRMAR no Google antes de enviar
+  notaQtd: "6",
+  proponente: "JPFORGE Creative",
+  contato: "(85) 90000-0000",           // seu WhatsApp
+  precoSite: 2447,
+  precoGoogleDe: 497,
+  precoGooglePor: 297
+};
+/* ====================== */
+
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const BOOT_MS = REDUCE ? 0 : 1900;
+if (!REDUCE) {
+  document.documentElement.classList.add("booting");
+  setTimeout(() => document.documentElement.classList.remove("booting"), 3000);
+}
+
+const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const brlShort = v => v >= 1000 ? "R$ " + (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil" : "R$ " + Math.round(v);
+const intFmt = n => Math.round(n).toLocaleString("pt-BR");
+
+document.querySelectorAll("[data-cfg]").forEach(el => {
+  const v = CONFIG[el.dataset.cfg];
+  if (v != null) el.textContent = el.dataset.fmt === "brl" ? brl(v) : v;
+});
+const totalEl = document.getElementById("total-combo");
+totalEl.textContent = brl(CONFIG.precoSite + CONFIG.precoGooglePor);
+
+/* números que sobem até o valor final */
+function countUp(el, to, fmt, dur = 1100, from) {
+  const start = from != null ? from : (el._val != null ? el._val : 0);
+  el._val = to;
+  if (REDUCE || start === to) { el.textContent = fmt(to); return; }
+  cancelAnimationFrame(el._raf);
+  const t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(start + (to - start) * e);
+    if (k < 1) el._raf = requestAnimationFrame(step);
+  };
+  el._raf = requestAnimationFrame(step);
+}
+
+/* marcações do relógio de sol (logo e mostradores) */
+const NS = "http://www.w3.org/2000/svg";
+function ticks(g, cx, r1, r2long, r2, n, every) {
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, big = i % every === 0;
+    const l = document.createElementNS(NS, "line");
+    const ri = big ? r2long : r2;
+    l.setAttribute("x1", (cx + Math.sin(a) * r1).toFixed(2)); l.setAttribute("y1", (cx - Math.cos(a) * r1).toFixed(2));
+    l.setAttribute("x2", (cx + Math.sin(a) * ri).toFixed(2)); l.setAttribute("y2", (cx - Math.cos(a) * ri).toFixed(2));
+    if (big) l.setAttribute("class", "big");
+    l.style.setProperty("--t", i);
+    g.appendChild(l);
+  }
+}
+document.querySelectorAll(".k-mono .ticks").forEach(g => ticks(g, 80, 66, 54, 60, 24, 6));
+document.querySelectorAll(".k-dial .d-ticks").forEach(g => ticks(g, 200, 186, 164, 176, 60, 5));
+
+/* versão de celular do site = mesma página em largura de celular */
+document.getElementById("site-mobile").appendChild(document.querySelector("#site-desktop .fc").cloneNode(true));
+
+/* abertura animada com o logo */
+function playIntro(root) {
+  if (!root || REDUCE) return;
+  root.classList.remove("play-intro");
+  void root.offsetWidth;
+  root.classList.add("play-intro");
+}
+const introSeen = new Set();
+
+/* ---------- rolagem ao passar o mouse ---------- */
+document.querySelectorAll(".vp").forEach(vp => {
+  const sizer = vp.querySelector(".sizer"), inner = vp.querySelector(".inner");
+  const base = +vp.dataset.base;
+  inner.style.width = base + "px";
+  const measure = () => {
+    const w = vp.clientWidth, h = vp.clientHeight;
+    if (!w) return;
+    const s = w / base, H = inner.offsetHeight, d = Math.max(0, H * s - h);
+    vp.style.setProperty("--s", s);
+    vp.style.setProperty("--d", d + "px");
+    vp.style.setProperty("--dur", Math.min(40, Math.max(10, d / s / 190)).toFixed(2) + "s");
+    inner.style.setProperty("--vph", h / s + "px");
+    sizer.style.height = H * s + "px";
+  };
+  const ro = new ResizeObserver(measure);
+  ro.observe(vp); ro.observe(inner);
+  vp.addEventListener("click", () => vp.classList.toggle("is-scrolling"));
+  vp.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vp.classList.toggle("is-scrolling"); } });
+  vp.addEventListener("mouseleave", () => vp.classList.remove("is-scrolling"));
+});
+
+function syncVideos() {
+  document.querySelectorAll(".stage video").forEach(v => {
+    if (v.getClientRects().length) v.play().catch(() => {}); else v.pause();
+  });
+}
+
+/* ---------- celular / computador ---------- */
+const siteView = document.querySelector('[data-view="site"]');
+const deviceBox = document.getElementById("device");
+const siteRoot = () => document.querySelector(siteView.dataset.device === "mobile" ? "#site-mobile .fc" : "#site-desktop .fc");
+function setDevice(d, withIntro) {
+  siteView.dataset.device = d;
+  deviceBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.d === d)));
+  document.querySelectorAll(".vp.is-scrolling").forEach(v => v.classList.remove("is-scrolling"));
+  siteView.style.animation = "none"; void siteView.offsetWidth; siteView.style.animation = "";
+  syncVideos();
+  if (withIntro) playIntro(siteRoot());
+}
+deviceBox.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setDevice(b.dataset.d, true)));
+setDevice(innerWidth < 1000 ? "mobile" : "desktop", false);
+
+/* ---------- apresentação ---------- */
+const slides = [...document.querySelectorAll(".slide")];
+const order = slides.map(s => s.dataset.slide);
+const views = [...document.querySelectorAll(".stage-view")];
+const chipsBox = document.getElementById("chips");
+const chips = slides.map(s => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = s.dataset.label;
+  b.addEventListener("click", () => go(s.dataset.slide));
+  chipsBox.appendChild(b);
+  return b;
+});
+slides.forEach(s => [...s.children].forEach((c, i) => c.style.setProperty("--i", i)));
+const prev = document.getElementById("prev"), next = document.getElementById("next");
+const counter = document.getElementById("counter"), hint = document.getElementById("hint");
+const replay = document.getElementById("replay"), progress = document.getElementById("progress");
+replay.addEventListener("click", () => {
+  const stage = slides[current].dataset.stage;
+  document.querySelectorAll(".vp.is-scrolling").forEach(v => v.classList.remove("is-scrolling"));
+  playIntro(stage === "bio" ? document.querySelector("#bio-root .fc") : siteRoot());
+});
+let current = 0, firstGo = true;
+
+function go(id) {
+  const i = Math.max(0, order.indexOf(id));
+  current = i;
+  const slide = slides[i];
+  slides.forEach((s, j) => { s.hidden = j !== i; s.classList.remove("enter"); });
+  void slide.offsetWidth;
+  slide.classList.add("enter");
+  chips.forEach((c, j) => c.setAttribute("aria-current", j === i ? "step" : "false"));
+  progress.style.width = ((i + 1) / order.length * 100) + "%";
+  const stage = slide.dataset.stage;
+  views.forEach(v => { v.hidden = v.dataset.view !== stage; });
+  syncVideos();
+  const showsSite = stage === "site" || stage === "bio";
+  hint.hidden = !showsSite;
+  replay.hidden = !showsSite;
+  deviceBox.hidden = stage !== "site";
+  document.querySelectorAll(".vp.is-scrolling").forEach(v => v.classList.remove("is-scrolling"));
+  if (showsSite && !introSeen.has(stage)) {
+    introSeen.add(stage);
+    const root = stage === "bio" ? document.querySelector("#bio-root .fc") : siteRoot();
+    setTimeout(() => playIntro(root), firstGo ? BOOT_MS : 0);
+  }
+  counter.textContent = `${i + 1} / ${order.length}`;
+  prev.disabled = i === 0;
+  next.disabled = i === order.length - 1;
+  if (location.hash.slice(1) !== order[i]) history.replaceState(null, "", "#" + order[i]);
+  document.getElementById("slides").scrollTop = 0;
+  if (chipsBox.scrollWidth > chipsBox.clientWidth) {
+    const cr = chips[i].getBoundingClientRect(), br = chipsBox.getBoundingClientRect();
+    chipsBox.scrollTo({ left: chipsBox.scrollLeft + (cr.left - br.left) - br.width / 2 + cr.width / 2, behavior: "smooth" });
+  }
+  const delay = firstGo ? BOOT_MS : 0;
+  setTimeout(() => {
+    slide.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count, intFmt, 1400, 0));
+    slide.querySelectorAll('[data-fmt="brl"]').forEach(el => countUp(el, CONFIG[el.dataset.cfg], brl, 1100, 0));
+    if (slide.contains(totalEl)) countUp(totalEl, CONFIG.precoSite + CONFIG.precoGooglePor, brl, 1300, 0);
+    if (stage === "chart") requestAnimationFrame(() => calc(true));
+    if (stage === "insta") document.querySelectorAll('[data-view="insta"] [data-count]').forEach(el => countUp(el, +el.dataset.count, intFmt, 1400, 0));
+  }, delay);
+  firstGo = false;
+}
+prev.addEventListener("click", () => go(order[current - 1]));
+next.addEventListener("click", () => go(order[current + 1]));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowRight" && current < order.length - 1) go(order[current + 1]);
+  if (e.key === "ArrowLeft" && current > 0) go(order[current - 1]);
+});
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+
+/* ---------- calculadora ---------- */
+const state = {};
+const tratFmt = n => { const t = Math.max(0, Math.round(n)); return t === 1 ? "1 tratamento" : t + " tratamentos"; };
+function calc(entering) {
+  const num = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+  const ticket = num("in-ticket"), margem = Math.min(100, num("in-margem")) / 100, contatos = num("in-contatos"), conv = Math.min(100, num("in-conv")) / 100;
+  state.venda = ticket * margem;
+  state.eco = contatos * conv * state.venda;
+  state.invest = CONFIG.precoSite + (document.getElementById("in-google").checked ? CONFIG.precoGooglePor : 0);
+  state.pay = state.eco > 0 ? state.invest / state.eco : Infinity;
+  const trat = state.venda > 0 ? Math.ceil(state.invest / state.venda) : 0;
+  const from = entering ? 0 : undefined;
+
+  countUp(document.getElementById("r-venda"), state.venda, brl, 1000, from);
+  const rv = document.getElementById("r-vezes");
+  if (trat > 0) countUp(rv, trat, tratFmt, 1000, from); else { rv.textContent = "—"; rv._val = 0; }
+  const rp = document.getElementById("r-pay");
+  if (isFinite(state.pay)) countUp(rp, Math.max(1, Math.ceil(state.pay)), n => { const m = Math.max(1, Math.round(n)); return m === 1 ? "1 mês" : m + " meses"; }, 1000, from);
+  else { rp.textContent = "—"; rp._val = 0; }
+
+  countUp(document.getElementById("vs-x"), trat, n => String(Math.max(0, Math.round(n))), 1300, from);
+  countUp(document.getElementById("vs-inv-v"), state.invest, brl, 1100, from);
+  countUp(document.getElementById("vs-sale-v"), state.venda, brl, 1300, from);
+  const max = Math.max(state.invest, state.venda, 1);
+  const inv = document.getElementById("vs-inv"), sale = document.getElementById("vs-sale");
+  if (entering) { inv.style.transition = sale.style.transition = "none"; inv.style.width = sale.style.width = "0"; void inv.offsetWidth; inv.style.transition = sale.style.transition = ""; }
+  inv.style.width = (state.invest / max * 100) + "%";
+  sale.style.width = (state.venda / max * 100) + "%";
+  renderChart(entering);
+}
+document.querySelectorAll(".calc input").forEach(i => i.addEventListener("input", () => calc(false)));
+
+/* ---------- gráfico ---------- */
+
+let priceShown = false;
+document.querySelectorAll(".hide-price").forEach(el => el.addEventListener("click", () => { priceShown = !priceShown; document.querySelectorAll(".hide-price").forEach(x => x.classList.toggle("shown", priceShown)); renderChart(false); }));
+function niceStep(x) {
+  const p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+function renderChart(draw) {
+  const box = document.getElementById("chart");
+  const W = box.clientWidth;
+  if (!W || state.invest == null) return;
+  const H = Math.round(Math.min(330, Math.max(220, W * 0.42)));
+  const m = { l: W < 480 ? 56 : 68, r: 20, t: 26, b: 34 };
+  const { eco, invest, pay, venda } = state;
+  let N = isFinite(pay) ? Math.min(36, Math.max(12, Math.ceil(pay * 1.5))) : 12;
+  N = Math.ceil(N / 3) * 3;
+  const top = Math.max(invest * 1.25, eco * N, venda * 1.12);
+  const step = niceStep(top / 4);
+  const maxY = step * Math.ceil(top / step);
+  const x = mo => m.l + (W - m.l - m.r) * mo / N;
+  const y = v => m.t + (H - m.t - m.b) * (1 - v / maxY);
+  const fs = W < 480 ? 11 : 12.5;
+  const pts = [];
+  for (let mo = 0; mo <= N; mo++) pts.push([x(mo), y(eco * mo)]);
+  const lineD = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L");
+  const areaD = lineD + ` L${x(N)},${y(0)} L${x(0)},${y(0)} Z`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Manrope, Arial, sans-serif" font-size="${fs}">
+  <defs><linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A75E" stop-opacity=".5"/><stop offset="1" stop-color="#C9A75E" stop-opacity="0"/></linearGradient>
+  <filter id="g-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  for (let v = 0; v <= maxY + 1e-6; v += step) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#222" stroke-width="1"/>`;
+    s += `<text x="${m.l - 10}" y="${y(v) + 4}" text-anchor="end" fill="#8A8A8A">${brlShort(v)}</text>`;
+  }
+  const xs = N > 18 ? 6 : 3;
+  for (let mo = 0; mo <= N; mo += xs) s += `<text x="${x(mo)}" y="${H - 10}" text-anchor="middle" fill="#8A8A8A">${mo === 0 ? "hoje" : "mês " + mo}</text>`;
+  if (venda > 0 && venda <= maxY) {
+    s += `<g class="late"><line x1="${m.l}" x2="${W - m.r}" y1="${y(venda)}" y2="${y(venda)}" stroke="#C9A75E" stroke-opacity=".55" stroke-dasharray="2 5"/>`;
+    s += `<text x="${W - m.r - 8}" y="${y(venda) + (Math.abs(y(venda) - y(invest)) < 24 && venda < invest ? 16 : -8)}" text-anchor="end" fill="#E6CF95" font-weight="600">1 tratamento = ${brl(venda)}</text></g>`;
+  }
+  s += `<path class="area" d="${areaD}" fill="url(#g-area)"/>`;
+  s += `<path class="line" d="${lineD}" fill="none" stroke="#C9A75E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#g-glow)"/>`;
+  s += `<line class="inv" x1="${m.l}" x2="${W - m.r}" y1="${y(invest)}" y2="${y(invest)}" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+  s += `<text class="late" x="${m.l + 8}" y="${y(invest) - 9}" fill="#FFFFFF" font-weight="600">Investimento <tspan class="${priceShown ? "" : "hide-svg"}">${brl(invest)}</tspan></text>`;
+  s += `<g class="pop"><circle cx="${x(N)}" cy="${y(eco * N)}" r="5.5" fill="#C9A75E"/></g>`;
+  s += `<text class="late" x="${x(N) - 10}" y="${y(eco * N) - 13}" text-anchor="end" fill="#FFFFFF" font-weight="800" font-size="${fs + 2}">${brl(eco * N)}</text>`;
+  if (isFinite(pay) && pay <= N) {
+    const px = x(pay), py = y(invest), right = px < W * 0.6;
+    s += `<line class="late" x1="${px}" x2="${px}" y1="${py}" y2="${y(0)}" stroke="#FFFFFF" stroke-opacity=".3" stroke-dasharray="2 4"/>`;
+    s += `<circle class="pulse" cx="${px}" cy="${py}" r="7" fill="none" stroke="#C9A75E" stroke-width="2"/>`;
+    s += `<g class="pop"><circle cx="${px}" cy="${py}" r="7.5" fill="#000" stroke="#FFFFFF" stroke-width="2.5"/></g>`;
+    const label = `Se paga no mês ${Math.max(1, Math.ceil(pay))}`;
+    const lw = label.length * (fs * .58) + 22, lx = right ? px + 14 : px - 14 - lw, ly = py + 14;
+    s += `<g class="late"><rect x="${lx}" y="${ly}" width="${lw}" height="26" rx="13" fill="#C9A75E"/><text x="${lx + lw / 2}" y="${ly + 17}" text-anchor="middle" fill="#0C2219" font-weight="700">${label}</text></g>`;
+  }
+  s += `<g class="tip"><line id="tip-l" y1="${m.t}" y2="${y(0)}" stroke="#FFFFFF" stroke-opacity=".4"/><circle id="tip-c" r="5" fill="#FFFFFF"/><rect id="tip-r" height="24" rx="6" fill="#FFFFFF"/><text id="tip-t" fill="#000" font-weight="700"></text></g>`;
+  s += `<rect id="tip-hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  s += `</svg>`;
+  box.innerHTML = s;
+  const line = box.querySelector(".line"), invL = box.querySelector(".inv");
+  [line, invL].forEach(el => { const L = el.getTotalLength(); el.style.strokeDasharray = el === invL ? "6 5" : L; el.style.setProperty("--len", L); });
+  if (draw && !REDUCE) { invL.style.strokeDasharray = invL.getTotalLength(); box.classList.remove("draw"); void box.offsetWidth; box.classList.add("draw"); setTimeout(() => { invL.style.strokeDasharray = "6 5"; }, 1100); }
+  else box.classList.remove("draw");
+  const svg = box.querySelector("svg"), hit = box.querySelector("#tip-hit");
+  const tl = box.querySelector("#tip-l"), tc = box.querySelector("#tip-c"), tr = box.querySelector("#tip-r"), tt = box.querySelector("#tip-t");
+  const moveTip = e => {
+    const r = svg.getBoundingClientRect();
+    const mx = (e.clientX - r.left) * (W / r.width);
+    const mo = Math.max(0, Math.min(N, Math.round((mx - m.l) / (W - m.l - m.r) * N)));
+    const vx = x(mo), vy = y(eco * mo);
+    tl.setAttribute("x1", vx); tl.setAttribute("x2", vx);
+    tc.setAttribute("cx", vx); tc.setAttribute("cy", vy);
+    const txt = (mo === 0 ? "Hoje" : "Mês " + mo) + ": " + brl(eco * mo);
+    const w = txt.length * fs * .6 + 18, tx = Math.min(W - m.r - w, Math.max(m.l, vx - w / 2)), ty = Math.max(2, vy - 38);
+    tr.setAttribute("x", tx); tr.setAttribute("y", ty); tr.setAttribute("width", w);
+    tt.setAttribute("x", tx + 9); tt.setAttribute("y", ty + 16); tt.textContent = txt;
+  };
+  hit.addEventListener("pointermove", moveTip);
+  hit.addEventListener("pointerdown", moveTip);
+  document.getElementById("chart-foot").textContent = isFinite(pay)
+    ? `Média de ${brl(eco)} por mês com as premissas ao lado. Toque ou passe o mouse no gráfico para ver cada mês. Na prática o lucro entra a cada tratamento fechado, não em parcelas iguais.`
+    : "Sem avaliações virando tratamento, não há retorno a mostrar.";
+}
+let rw = 0;
+new ResizeObserver(en => { const w = en[0].contentRect.width; if (Math.abs(w - rw) > 1) { rw = w; renderChart(false); } }).observe(document.getElementById("chart"));
+
+/* ---------- copiar número ---------- */
+document.getElementById("copy").addEventListener("click", e => {
+  const btn = e.currentTarget, label = btn.firstElementChild, el = document.getElementById("contato");
+  const done = () => { label.textContent = "Número copiado"; setTimeout(() => label.textContent = "Copiar número", 1800); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); label.textContent = "Selecionado, use Ctrl+C"; };
+  try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (_) { fallback(); }
+});
+
+calc(false);
+go(order.includes(location.hash.slice(1)) ? location.hash.slice(1) : "visao");
+</script>
+</body>
+</html>
